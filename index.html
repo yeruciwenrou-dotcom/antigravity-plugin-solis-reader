@@ -1,27 +1,202 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Solis Reader · Demos and voices</title>
+<title>Solis Reader · Read-aloud plugin for Google Antigravity</title>
+<meta name="description" content="Listen to long replies in Google Antigravity. Write or sketch beside the sentence you want to change.">
+<meta name="theme-color" content="#0d1121">
 <link rel="icon" href="logo.png">
-<style>
-body{margin:auto;padding:clamp(18px,4vw,48px);max-width:1000px;background:#10141c;color:#faf5ea;font:17px/1.55 system-ui,sans-serif}
-header,footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.035em}h2{font-size:1.12rem}a{color:#f0d29f;text-underline-offset:4px}
-section{min-width:0}main{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));margin-bottom:36px}video,audio{width:100%;border-radius:12px}video{aspect-ratio:16/9;background:black}footer{border-top:1px solid #363b45;padding-top:20px;font-size:14px}
-</style>
-<header><img src="logo.png" alt="" width="48" height="48"><h1>Solis Reader</h1></header>
-<main>
-<section><h2>Listen to a reply in Antigravity</h2>
-<video controls playsinline preload="metadata" aria-label="Solis Reader in English" src="SolisReader-Web.en.mp4"><track kind="captions" label="English" srclang="en" src="SolisReader.en.vtt" default></video>
-<p>Google Gemini · Aoede</p>
-<audio controls preload="none" src="sample-en.mp3" aria-label="English voice sample"></audio>
-<p><a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.md">Install Solis Reader</a></p></section>
-<section lang="zh-CN"><h2>在反重力里听一段长回复</h2>
-<video controls playsinline preload="metadata" aria-label="Solis Reader 中文演示" src="SolisReader-Web.zh-CN.mp4"><track kind="captions" label="简体中文" srclang="zh-CN" src="SolisReader.zh-CN.vtt" default></video>
-<p>阿里云百炼 · 龙安灵心</p>
-<audio controls preload="none" src="sample-zh.mp3" aria-label="中文试听"></audio>
-<p><a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.zh-CN.md">安装 Solis Reader</a></p></section>
+<link rel="canonical" href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/">
+<link rel="alternate" hreflang="en" href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/">
+<link rel="alternate" hreflang="zh-CN" href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/zh.html">
+<meta property="og:title" content="Solis Reader · Read-aloud plugin for Google Antigravity">
+<meta property="og:description" content="Listen to long replies in Google Antigravity. Write or sketch beside the sentence you want to change.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/">
+<meta property="og:image" content="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/seven-thousand-years.jpg">
+<meta property="og:image:alt" content="Bailong and Gemina look out across a bridge beneath the Milky Way.">
+<script>
+if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.language)) {
+  location.replace('zh.html' + location.search + location.hash);
+}
+</script>
+<link rel="stylesheet" href="home.css">
+<script defer src="home.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+    <a class="brand" href="#home"><img src="logo.png" width="46" height="46" alt="">Solis Reader</a>
+    <nav aria-label="Main menu">
+      <a href="#voices">Voices</a>
+      <a href="#reader">How it works</a>
+      <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/GUIDE.md">Guide</a>
+      <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader">GitHub<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="language" href="zh.html" lang="zh-CN"><svg aria-hidden="true" class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3 12h18"/></svg>中文</a>
+    </nav>
+</header>
+<main id="main">
+  <div class="night">
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow"><svg aria-hidden="true" class="icon wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg>Google Antigravity plugin</div>
+        <h1>Listen to<br><em>long replies.</em></h1>
+        <p>Follow along in Google Antigravity. Write or sketch beside the sentence you want to change.</p>
+        <div class="actions">
+          <a class="primary" href="#install"><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install plugin</a>
+          <a class="movie" href="demo-en.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>Watch demo<span>1:00</span></a>
+        </div>
+        <div class="platforms">macOS <i></i> Windows <i></i> Linux</div>
+      </div>
+      <div class="gallery" role="group" aria-label="After Nightfall · Illustrations and soundscapes">
+        <div aria-live="polite">
+        <figure class="scene">
+          <div class="art"><img src="seven-thousand-years.jpg" fetchpriority="high" alt="Bailong and Gemina look out across a bridge beneath the Milky Way."></div>
+          <figcaption>
+            <button type="button" class="scene-play" hidden data-play="Play · Coastal piano" data-pause="Pause · Coastal piano" aria-label="Play · Coastal piano"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
+            <span class="track"><b>7,000 Years</b><small>Coastal piano</small></span>
+            <audio src="gemini-study.m4a" controls preload="none" aria-label="Coastal piano"></audio>
+          </figcaption>
+        </figure>
+        <figure class="scene" hidden>
+          <div class="art"><img src="under-one-lamp.jpg" loading="lazy" alt="Bailong reads and Gemina plays a game by lamplight as snow falls outside."></div>
+          <figcaption>
+            <button type="button" class="scene-play" hidden data-play="Play · Piano in the study" data-pause="Pause · Piano in the study" aria-label="Play · Piano in the study"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
+            <span class="track"><b>Under One Lamp</b><small>Piano in the study</small></span>
+            <audio src="study.m4a" controls preload="none" aria-label="Piano in the study"></audio>
+          </figcaption>
+        </figure>
+        <figure class="scene" hidden>
+          <div class="art"><img src="pixel.jpg" loading="lazy" alt="A cat sits on the snowy platform. A train heads north along the coast."><img src="train.jpg" loading="lazy" alt=""></div>
+          <figcaption>
+            <button type="button" class="scene-play" hidden data-play="Play · Snow and distant rails" data-pause="Pause · Snow and distant rails" aria-label="Play · Snow and distant rails"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
+            <span class="track"><b>Night Train</b><small>Snow and distant rails</small></span>
+            <audio src="train.m4a" controls preload="none" aria-label="Snow and distant rails"></audio>
+          </figcaption>
+        </figure>
+        </div>
+        <div class="switcher" hidden>
+          <span aria-hidden="true"><b id="position">01</b> / 03</span>
+          <button type="button" aria-label="Previous scene"><svg aria-hidden="true" class="icon prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" aria-label="Next scene"><svg aria-hidden="true" class="icon next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <span role="status" id="sound-error"></span>
+      </div>
+    </section>
+  </div>
+<div class="paper">
+  <section id="voices" class="wrap">
+    <div class="voice-set">
+      <div class="voices-heading">
+        <h2>Hear the voices</h2>
+        <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/VOICES.md">Voice settings<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="sample">
+          <a class="listen" href="voice-en.html" data-play="Play Aoede" data-pause="Pause Aoede" aria-label="Play Aoede">
+            <span class="circle"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></span>
+            <span class="voice-name"><b>Aoede</b><small>English · Google Gemini</small></span>
+            <span class="waveform" aria-hidden="true"><i style="height:63%"></i><i style="height:49%"></i><i style="height:97%"></i><i style="height:93%"></i><i style="height:92%"></i><i style="height:75%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:74%"></i><i style="height:84%"></i><i style="height:83%"></i><i style="height:12%"></i><i style="height:40%"></i><i style="height:95%"></i><i style="height:79%"></i><i style="height:62%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:53%"></i><i style="height:60%"></i><i style="height:44%"></i><i style="height:16%"></i></span>
+            <span class="time" aria-hidden="true">0:06</span>
+          </a>
+          <audio src="sample-en.mp3" preload="none" aria-label="English · Google Gemini · Aoede"></audio>
+        </div>
+      <div class="sample">
+          <a class="listen" href="voice-zh.html" data-play="Play Lingxin" data-pause="Pause Lingxin" aria-label="Play Lingxin">
+            <span class="circle"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></span>
+            <span class="voice-name"><b>Lingxin</b><small>Mandarin · Bailian</small></span>
+            <span class="waveform" aria-hidden="true"><i style="height:97%"></i><i style="height:69%"></i><i style="height:85%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:80%"></i><i style="height:84%"></i><i style="height:93%"></i><i style="height:66%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:10%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:75%"></i><i style="height:89%"></i><i style="height:60%"></i><i style="height:77%"></i><i style="height:55%"></i><i style="height:67%"></i><i style="height:59%"></i><i style="height:36%"></i></span>
+            <span class="time" aria-hidden="true">0:06</span>
+          </a>
+          <audio src="sample-zh.mp3" preload="none" aria-label="Mandarin · Bailian · Lingxin"></audio>
+        </div>
+    </div>
+    <p class="voice-info">Recordings and system voices work without a key. Cloud voices for your own chats require your API key and may incur charges.</p>
+    <p class="tip"><strong>Tip</strong> On Google AI Pro or Ultra? Your plan’s $10&#8288;–&#8288;$100 in monthly developer credits can cover Gemini&nbsp;voices. <a href="https://me.developers.google.com/benefits">Claim on Google</a>&nbsp;·&nbsp;<a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/VOICES.md#gemini">Set up</a></p>
+  </section>
+  <section id="reader" class="wrap">
+    <div class="story-heading">
+      <h2>When a sentence catches your ear</h2>
+      <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/FILMS.md#english">Demo transcript<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="walkthrough">
+      <div class="stills">
+          <a id="example-0" href="03-Listen.en.jpg" class="still" aria-label="View full size · Mark a sentence as you listen">
+            <img src="03-Listen.en.jpg" loading="lazy" width="1920" height="1080" alt="The library homepage plan on the left and the highlighted sentence in the reader on the right.">
+          </a>
+          <a id="example-1" href="05-Sketch.en.jpg" class="still" hidden aria-label="View full size · Sketch in the margin">
+            <img src="05-Sketch.en.jpg" loading="lazy" width="1920" height="1080" alt="A red circle marks the position of the search box above three book cards.">
+          </a>
+          <a id="example-2" href="09-Draft.en.jpg" class="still" hidden aria-label="View full size · Bring your notes back to chat">
+            <img src="09-Draft.en.jpg" loading="lazy" width="1920" height="1080" alt="Both revision notes are in the original chat as an unsent draft.">
+          </a>
+      </div>
+      <div class="steps">
+          <a class="step" href="03-Listen.en.jpg" aria-controls="example-0" aria-current="step">
+            <span class="num">01</span><span><b>Mark a sentence as you listen</b><span class="detail">Each sentence lights up as you hear it. Press <kbd>M</kbd> to mark a line and replay it later from your notes.</span></span>
+          </a>
+          <a class="step" href="05-Sketch.en.jpg" aria-controls="example-1" >
+            <span class="num">02</span><span><b>Sketch in the margin</b><span class="detail">Select the line about searching the library. Sketch the search bar and add “Center it below the library name.”</span></span>
+          </a>
+          <a class="step" href="09-Draft.en.jpg" aria-controls="example-2" >
+            <span class="num">03</span><span><b>Bring your notes back to chat</b><span class="detail">Press <kbd>N</kbd> to collect notes and the lines they refer to in one chat draft. Review it and send when you’re ready.</span></span>
+          </a>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="night" id="install">
+  <div class="wrap install-row">
+    <div>
+      <h2>Install Solis Reader</h2>
+      <p>You’ll need Antigravity desktop with MCP Apps and Python 3.10 or later.</p>
+      <div class="links">
+        <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.md#install-and-set-up-with-your-agent">Install with your agent<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.md#manual-installation">Manual installation<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div><span>Install from a terminal</span>
+        <button type="button" id="copy" hidden><svg aria-hidden="true" class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></svg><span role="status">Copy command</span></button>
+      </div>
+      <code>agy plugin install https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader</code>
+    </div>
+  </div>
+</section>
 </main>
-<footer><a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader">GitHub</a><a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/FILMS.md">Transcript &amp; credits · 演示文字版与署名</a><a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/ASSETS_LICENSE.md">Artwork · 图文许可</a><span>© 2026 HongZheng Liu</span></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="#home"><img src="logo.png" width="46" height="46" alt="">Solis Reader</a>
+      <div class="links">
+        <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/GUIDE.md">Guide</a>
+        <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/HELP.md">Help</a>
+        <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/issues">Report an issue</a>
+        <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader">GitHub<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="credits">
+      <span>© 2026 HongZheng Liu</span>
+      <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/LICENSE">Code · MIT</a>
+      <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/ASSETS_LICENSE.md">Artwork license</a>
+      <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/THIRD_PARTY_NOTICES.md">Audio credits and notices</a>
+      <span>Character designs by <a href="https://www.pixiv.net/artworks/148186519">ZipZipPipe</a> · Character art for noncommercial use only</span>
+    </div>
+  </div>
+</footer>
+<dialog aria-label="Solis Reader demo in English">
+  <div class="dialog-head">
+    <strong>Solis Reader demo</strong>
+    <button type="button" aria-label="Close demo"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <video src="SolisReader-Web.en.mp4" controls playsinline preload="none" aria-label="English demo">
+    <track kind="captions" label="English" srclang="en" src="SolisReader.en.vtt">
+  </video>
+  <div class="dialog-links">
+    <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/FILMS.md#english">Transcript and credits<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="demo-zh.html">中文演示</a>
+  </div>
+</dialog>
+</body>
 </html>
