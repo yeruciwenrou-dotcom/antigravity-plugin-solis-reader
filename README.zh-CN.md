@@ -11,7 +11,7 @@
 
 <p align="center"><sub><strong>小贴士</strong>　订了 Google AI Pro 或 Ultra？订阅里每月有 10&#8288;–&#8288;100&nbsp;美元开发者额度，也能用来听 Gemini 朗读。 <a href="https://me.developers.google.com/benefits">去 Google 领取</a>&nbsp;·&nbsp;<a href="docs/VOICES.zh-CN.md#gemini">使用方法</a></sub></p>
 
-<p align="center"><strong><a href="https://github.com/user-attachments/assets/1f70bbb9-1dd5-42fa-9e63-fd291a6f92f8">▶ 有声播放</a></strong> &nbsp;·&nbsp; <a href="docs/FILMS.md#中文">演示文字版</a></p>
+<p align="center"><strong><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/demo-zh.html">▶ 有声播放</a></strong> &nbsp;·&nbsp; <a href="docs/FILMS.md#中文">演示文字版</a></p>
 
 https://github.com/user-attachments/assets/1f70bbb9-1dd5-42fa-9e63-fd291a6f92f8
 

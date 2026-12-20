@@ -247,17 +247,30 @@ DEMO_URLS = tuple(
     f"https://github.com/user-attachments/assets/{UUID(hex=asset)}"
     for asset in ("f3b658f7d2734b5da13457ed6967363c", "1f70bbb91dd542fa9e63fd291a6f92f8")
 )
-SAMPLE_URLS = tuple(
-    f"https://github.com/user-attachments/assets/{UUID(hex=asset)}"
-    for asset in ("97e521023a1d441f873d401aad12ad21", "20a2a91d7e3a450e85f49b5cc36eae20")
-)
 MEDIA_BY_PAGE = {
     "README.md": DEMO_URLS[:1],
     "README.zh-CN.md": DEMO_URLS[1:],
-    "docs/FILMS.md": DEMO_URLS,
-    "docs/VOICES.md": SAMPLE_URLS,
-    "docs/VOICES.zh-CN.md": SAMPLE_URLS,
 }
+PLAYER_BASE = "https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/"
+PLAYERS_BY_PAGE = {
+    "README.md": ("demo-en",),
+    "README.zh-CN.md": ("demo-zh",),
+    "docs/FILMS.md": ("demo-en", "demo-zh"),
+    "docs/VOICES.md": ("voice-en", "voice-zh"),
+    "docs/VOICES.zh-CN.md": ("voice-zh", "voice-en"),
+}
+
+
+def check_public_players() -> None:
+    for page, players in PLAYERS_BY_PAGE.items():
+        markup = (REPO / page).read_text(encoding="utf-8")
+        for player in players:
+            if markup.count(f"{PLAYER_BASE}{player}.html") != 1:
+                _fail(f"Check the {player} playback link in {page}")
+        for url in MEDIA_BY_PAGE.get(page, ()):
+            if markup.splitlines().count(url) != 1:
+                _fail(f"Check the embedded demo in {page}")
+    _ok("Bilingual demo embeds and public player links verified")
 
 
 def check_repo_hygiene() -> None:
@@ -284,7 +297,6 @@ def check_repo_hygiene() -> None:
             if label == "session_uuid":
                 for url in MEDIA_BY_PAGE.get(rel.as_posix(), ()):
                     target = re.sub('^' + re.escape(url) + '$', ' ', target, flags=re.MULTILINE)
-                    target = target.replace(f'href="{url}"', 'href=""').replace(f'({url})', '()')
             m = pat.search(target)
             if m:
                 _fail(f"Hygiene rule {label!r} matched in {rel}")
@@ -420,6 +432,7 @@ def main() -> None:
     check_version_source()
     check_build_chain_and_calibration()
     check_assets_and_notices()
+    check_public_players()
     check_repo_hygiene()
     check_marketplace_strict()
     check_unit_tests()

@@ -1,0 +1,53 @@
+name: Public installation
+on: workflow_dispatch
+permissions: {}
+jobs:
+  install:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+    steps:
+      - name: Install the official Antigravity CLI in a clean home
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/reader-home"
+          mkdir -p "$HOME"
+          curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL https://antigravity.google/cli/install.sh -o "$RUNNER_TEMP/agy-install.sh"
+          bash "$RUNNER_TEMP/agy-install.sh"
+          "$HOME/.local/bin/agy" --version
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install from the public GitHub URL without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/reader-home"
+          agy plugin list --json | python3 -c 'import json, sys; assert json.load(sys.stdin) == []'
+          agy plugin install "https://github.com/$GITHUB_REPOSITORY"
+          agy plugin list --json | tee "$RUNNER_TEMP/installed.json"
+      - name: Compare installed files with the public commit and start the reader
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/reader-home"
+          curl -fsSL --retry 2 "https://github.com/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.zip" -o source.zip
+          agy plugin validate --strict source.zip
+          unzip -q source.zip
+          cd "${GITHUB_REPOSITORY#*/}-$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          item, = json.loads((Path(os.environ["RUNNER_TEMP"]) / "installed.json").read_text())
+          assert item["enabled"] and item["name"] == "solis-reader"
+          assert item["version"] == json.loads(Path("plugin.json").read_text())["version"]
+          root = Path(item["path"])
+          files = [p for p in Path(".").rglob("*") if p.is_file()]
+          changed = [str(p) for p in files if not (root/p).is_file() or p.read_bytes() != (root/p).read_bytes()]
+          assert not changed, changed
+          print(len(files), "files verified")
+          PY
+          python3 -B tools/install.py --verify

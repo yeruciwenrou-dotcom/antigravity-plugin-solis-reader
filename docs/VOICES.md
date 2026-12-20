@@ -8,7 +8,7 @@
 
 Select a voice to hear a six-second sample in your browser. No API key needed.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/97e52102-3a1d-441f-873d-401aad12ad21"><img src="../docs/media/Voice-en.en.svg" width="312" alt="Play English · Aoede by Google Gemini, 6 seconds"></a> <a href="https://github.com/user-attachments/assets/20a2a91d-7e3a-450e-85f4-9b5cc36eae20"><img src="../docs/media/Voice-zh.en.svg" width="312" alt="Play Mandarin · Lingxin by Bailian, 6 seconds"></a></p>
+<p align="center"><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/voice-en.html"><img src="../docs/media/Voice-en.en.svg" width="312" alt="Play English · Aoede by Google Gemini, 6 seconds"></a> <a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/voice-zh.html"><img src="../docs/media/Voice-zh.en.svg" width="312" alt="Play Mandarin · Lingxin by Bailian, 6 seconds"></a></p>
 
 Click the voice name at the bottom of the reader to change voices, or the speed to adjust the pace. To hear the clips again, open **Preferences → Listen to demo voices**.
 

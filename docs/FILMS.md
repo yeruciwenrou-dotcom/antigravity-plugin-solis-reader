@@ -28,7 +28,7 @@ In a second note, the listener writes “Show three new books below.”
 
 **00:51** Two night scenes appear as a train passes in the distance. The piano fades.
 
-[Watch the demo](https://github.com/user-attachments/assets/f3b658f7-d273-4b5d-a134-57ed6967363c) · [WebVTT captions](captions/SolisReader.en.vtt) · [SRT captions](captions/SolisReader.en.srt)
+[Watch the demo](https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/demo-en.html) · [WebVTT captions](captions/SolisReader.en.vtt) · [SRT captions](captions/SolisReader.en.srt)
 
 <details>
 <summary>Try it yourself</summary>
@@ -78,7 +78,7 @@ In a second note, the listener writes “Show three new books below.”
 
 **00:51** 画面转向星夜。远处传来列车声，钢琴声渐渐淡去。
 
-[观看中文演示](https://github.com/user-attachments/assets/1f70bbb9-1dd5-42fa-9e63-fd291a6f92f8) · [WebVTT 字幕](captions/SolisReader.zh-CN.vtt) · [SRT 字幕](captions/SolisReader.zh-CN.srt)
+[观看中文演示](https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/demo-zh.html) · [WebVTT 字幕](captions/SolisReader.zh-CN.vtt) · [SRT 字幕](captions/SolisReader.zh-CN.srt)
 
 <details>
 <summary>操作技巧</summary>

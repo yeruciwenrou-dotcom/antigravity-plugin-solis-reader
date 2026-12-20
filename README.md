@@ -11,7 +11,7 @@
 
 <p align="center"><sub><strong>Tip</strong> On Google AI Pro or Ultra? Your plan’s $10&#8288;–&#8288;$100 in monthly developer credits can cover Gemini&nbsp;voices. <a href="https://me.developers.google.com/benefits">Claim on Google</a>&nbsp;·&nbsp;<a href="docs/VOICES.md#gemini">Set up</a></sub></p>
 
-<p align="center"><strong><a href="https://github.com/user-attachments/assets/f3b658f7-d273-4b5d-a134-57ed6967363c">▶ Play with sound</a></strong> &nbsp;·&nbsp; <a href="docs/FILMS.md#english">Demo transcript</a></p>
+<p align="center"><strong><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/demo-en.html">▶ Play with sound</a></strong> &nbsp;·&nbsp; <a href="docs/FILMS.md#english">Demo transcript</a></p>
 
 https://github.com/user-attachments/assets/f3b658f7-d273-4b5d-a134-57ed6967363c
 

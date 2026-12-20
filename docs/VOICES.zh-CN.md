@@ -8,7 +8,7 @@
 
 点下方卡片，在浏览器中试听。每段约 6 秒，无需密钥。
 
-<p align="center"><a href="https://github.com/user-attachments/assets/20a2a91d-7e3a-450e-85f4-9b5cc36eae20"><img src="../docs/media/Voice-zh.zh-CN.svg" width="312" alt="试听中文 · 阿里云百炼龙安灵心，约 6 秒"></a> <a href="https://github.com/user-attachments/assets/97e52102-3a1d-441f-873d-401aad12ad21"><img src="../docs/media/Voice-en.zh-CN.svg" width="312" alt="试听英文 · Google Gemini Aoede，约 6 秒"></a></p>
+<p align="center"><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/voice-zh.html"><img src="../docs/media/Voice-zh.zh-CN.svg" width="312" alt="试听中文 · 阿里云百炼龙安灵心，约 6 秒"></a> <a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/voice-en.html"><img src="../docs/media/Voice-en.zh-CN.svg" width="312" alt="试听英文 · Google Gemini Aoede，约 6 秒"></a></p>
 
 点阅读器底部的音色名称可换声音，点倍速数字可调语速。想重听这两段录音，打开「声音与偏好 → 试听演示音色」。
 
