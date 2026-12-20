@@ -40,7 +40,7 @@ header.wrap { min-height: 90px; border-bottom: 1px solid var(--hair) }
 .brand { font-weight: 700; letter-spacing: -.045em; font-size: 23px; gap: 8px; white-space: nowrap }
 .brand img { margin-left: -5px }
 nav { gap: clamp(20px, 2.8vw, 46px); font-size: 14px; font-weight: 500; color: #ece8ef }
-nav a, .links a, .movie { padding-block: 10px }
+nav a, .links a, .movie, .preview { padding-block: 10px }
 .language { position: relative; gap: 8px; padding-left: clamp(18px, 2vw, 32px) }
 .language:before { content: ""; height: 18px; border-left: 1px solid #ffffff45; position: absolute; left: 0 }
 .hero {
@@ -60,12 +60,18 @@ h1 em { color: var(--amber); font-style: italic; white-space: nowrap }
 :lang(zh-CN) h1 em { font-style: normal }
 .intro p { max-width: 23em; color: #d0d0db; font-size: clamp(17px, 1.32vw, 19px); line-height: 1.67; text-wrap: pretty }
 :lang(zh-CN) .intro p { max-width: 21em; line-height: 1.85 }
-.actions { margin-top: 32px; gap: clamp(19px, 2.35vw, 36px); flex-wrap: wrap; font-size: 15px; font-weight: 600 }
-.actions a { gap: 9px; white-space: nowrap }
-.primary { background: var(--amber); color: #231824; padding: 0 23px; min-height: 52px; border-radius: 9px }
+.intro { container-type: inline-size; min-width: 0 }
+.actions { margin-top: 30px; gap: 8px clamp(14px, 1.5vw, 25px); flex-wrap: wrap; font-size: 15px; font-weight: 600 }
+.actions a { gap: 7px; white-space: nowrap }
+.actions .preview, .actions .movie { min-height: 44px }
+.primary { background: var(--amber); color: #231824; padding: 0 18px; min-height: 52px; border-radius: 9px }
 .primary .icon { width: 19px; height: 19px; stroke-width: 2 }
-.movie span { color: #c2bfcd; font-size: 12px; font-weight: 450; font-variant-numeric: tabular-nums }
-.platforms { display: flex; gap: 10px; margin-top: 19px; color: #b6b7c7; font-size: 13px; letter-spacing: .02em }
+.preview .icon, .preview.playing { color: var(--amber) }
+.duration { color: #c2bfcd; font-size: 12px; font-weight: 450; font-variant-numeric: tabular-nums }
+.platforms { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 14px; color: #c3c4d5; font-size: 13px }
+.platforms span, .platforms a { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; white-space: nowrap }
+.platforms span + span { gap: 15px }
+.platforms a { gap: 5px; text-decoration: underline; text-decoration-color: #ffffff48 }
 .platforms i { width: 3px; height: 3px; background-color: #77798a; border-radius: 50% }
 
 .gallery {
@@ -149,7 +155,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
 .dialog-links { font-size: 14px; color: var(--amber); padding-block: 14px; justify-content: space-between; width: 100% }
 .dialog-head button { margin-right: -10px }
 @media (hover: hover) {
-  nav a:hover, .links a:hover, .movie:hover, .credits a:hover, .dialog-head button:hover { color: var(--amber) }
+  nav a:hover, .links a:hover, .movie:hover, .preview:hover, .platforms a:hover, .credits a:hover, .dialog-head button:hover { color: var(--amber) }
   .primary:hover { background: #ffe5bc }
   .external:hover, .tip a:hover, #copy:hover { text-decoration: underline }
   .switcher button:hover, .scene-play:hover { background: var(--light); color: var(--ink) }
@@ -164,7 +170,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
 @media (max-width: 1080px) {
   .wrap { width: 91% }
   .hero { grid-template-columns: 40fr 56fr }
-  .actions { gap: 18px; font-size: 14px }
+  .actions { gap: 6px 16px; font-size: 14px }
   .primary { padding-inline: 18px }
   .voice-set { grid-template-columns: 1fr 1fr; gap: 22px }
   .voices-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between }
@@ -177,7 +183,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   nav { gap: 18px }
   .hero { grid-template-columns: 41fr 55fr }
   .primary { padding-inline: 14px; min-height: 48px }
-  .actions { gap: 14px }
+  .actions { column-gap: 14px }
   .actions a { gap: 6px }
   .switcher span { display: none }
   figcaption { padding-inline: 16px; gap: 10px }
@@ -205,7 +211,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   :lang(zh-CN) h1 br { display: none }
   .eyebrow, :lang(en) .eyebrow { font-size: 12px }
   .intro p, :lang(zh-CN) .intro p { max-width: 29em; font-size: 16px }
-  .actions { margin-top: 24px; gap: 26px; font-size: 15px }
+  .actions { margin-top: 24px; font-size: 15px }
   .actions a { gap: 8px }
   .primary { padding-inline: 19px }
   .platforms { margin-top: 14px; font-size: 12px }
@@ -232,7 +238,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   .terminal > div { padding-inline: 16px; font-size: 13px }
 }
 @media (max-width: 410px) {
-  .actions { font-size: 14px; gap: 17px }
+  .actions { font-size: 14px }
   .primary { padding-inline: 15px }
   .voice-name b { font-size: 18px }
   .voice-name small { font-size: 11px }
@@ -247,9 +253,33 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
 }
 @media (max-width: 365px) {
   .brand { font-size: 18px }
-  nav .external, .movie span, .time { display: none }
+  nav .external, .time { display: none }
   .voices-heading { flex-wrap: wrap; gap: 8px }
   .track small { max-width: 108px }
-  .actions { gap: 14px }
+  .actions { column-gap: 14px }
   :lang(zh-CN) h1 { font-size: 11vw }
+}
+
+@container (max-width: 446px) {
+  .actions { font-size: 14px; column-gap: 16px }
+  .actions a { gap: 6px }
+  .primary { padding-inline: 15px }
+  .platforms { font-size: 12px; column-gap: 14px }
+  .platforms span + span { gap: 12px }
+}
+@container (max-width: 390px) {
+  .duration { display: none }
+  .actions { column-gap: 14px }
+  .primary { padding-inline: 13px }
+  .platforms { margin-top: 11px }
+  .platforms span:first-child { min-height: 24px }
+}
+@container (max-width: 345px) {
+  .actions { column-gap: 12px; font-size: 13px }
+  .actions a { gap: 5px }
+  .primary { padding-inline: 11px }
+  .primary .icon { display: none }
+}
+@media (min-width: 761px) and (max-width: 1020px), (max-width: 480px) {
+  .scene-type { display: none }
 }

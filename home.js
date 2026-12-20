@@ -31,15 +31,20 @@ find('.switcher').hidden = false;
 
 all('audio').forEach(audio => {
   const control = find('[data-play]', audio.parentElement);
+  // The hero preview and the voice card share a single playback position.
+  const controls = [control];
+  if (audio.id) controls.push(...all(`[data-play][aria-controls="${audio.id}"]`));
   const bars = all('.waveform i', control);
   const clock = find('.time', control);
   audio.controls = false;
-  control.hidden = false;
+  controls.forEach(button => { button.hidden = false; });
 
   function showState() {
     const playing = !audio.paused && !audio.ended;
-    control.classList.toggle('playing', playing);
-    control.setAttribute('aria-label', playing ? control.dataset.pause : control.dataset.play);
+    controls.forEach(button => {
+      button.classList.toggle('playing', playing);
+      button.setAttribute('aria-label', playing ? button.dataset.pause : button.dataset.play);
+    });
   }
   function progress() {
     if (!clock || !Number.isFinite(audio.duration)) return;
@@ -53,7 +58,7 @@ all('audio').forEach(audio => {
   audio.addEventListener('pause', showState);
   audio.addEventListener('timeupdate', progress);
   audio.addEventListener('ended', () => { showState(); progress(); });
-  control.addEventListener('click', e => {
+  function togglePlayback(e) {
     if (!ordinaryClick(e)) return;
     e.preventDefault();
     soundError.textContent = '';
@@ -71,7 +76,8 @@ all('audio').forEach(audio => {
         soundError.textContent = zh ? '声景未能播放，请稍后再试。' : 'Couldn’t play this scene. Try again later.';
       }
     });
-  });
+  }
+  controls.forEach(button => button.addEventListener('click', togglePlayback));
 });
 
 const film = find('dialog');

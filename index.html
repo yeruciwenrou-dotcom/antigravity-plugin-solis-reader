@@ -21,8 +21,8 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
   location.replace('zh.html' + location.search + location.hash);
 }
 </script>
-<link rel="stylesheet" href="home.css">
-<script defer src="home.js"></script>
+<link rel="stylesheet" href="home.css?v=2">
+<script defer src="home.js?v=2"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,10 +44,20 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
         <h1>Listen to<br><em>long replies.</em></h1>
         <p>Follow along in Google Antigravity. Write or sketch beside the sentence you want to change.</p>
         <div class="actions">
-          <a class="primary" href="#install"><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install plugin</a>
-          <a class="movie" href="demo-en.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>Watch demo<span>1:00</span></a>
+          <a class="primary" href="#install"><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install</a>
+          <a class="preview" href="voice-en.html" aria-controls="intro-voice" data-play="Voice sample · Aoede" data-pause="Pause sample · Aoede" aria-label="Voice sample · Aoede">
+            <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg>
+            <span class="play">Voice sample</span><span class="pause">Pause sample</span><span class="duration" aria-hidden="true">0:06</span>
+          </a>
+          <a class="movie" href="demo-en.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>Demo<span class="duration">1:00</span></a>
         </div>
-        <div class="platforms">macOS <i></i> Windows <i></i> Linux</div>
+        <div class="platforms">
+          <span>macOS <i></i> Windows <i></i> Linux</span>
+          <span>
+            <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.md#connect-from-your-phone" title="Connect remotely from your phone"><svg class="icon phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone access</a>
+            <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/LICENSE" title="Open source code under the MIT license"><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18"/></svg>Open source</a>
+          </span>
+        </div>
       </div>
       <div class="gallery" role="group" aria-label="After Nightfall · Illustrations and soundscapes">
         <div aria-live="polite">
@@ -55,7 +65,7 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
           <div class="art"><img src="seven-thousand-years.jpg" fetchpriority="high" alt="Bailong and Gemina look out across a bridge beneath the Milky Way."></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="Play · Coastal piano" data-pause="Pause · Coastal piano" aria-label="Play · Coastal piano"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>7,000 Years</b><small>Coastal piano</small></span>
+            <span class="track"><b>7,000 Years</b><small><span class="scene-type">Soundscape · </span>Coastal piano</small></span>
             <audio src="gemini-study.m4a" controls preload="none" aria-label="Coastal piano"></audio>
           </figcaption>
         </figure>
@@ -63,7 +73,7 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
           <div class="art"><img src="under-one-lamp.jpg" loading="lazy" alt="Bailong reads and Gemina plays a game by lamplight as snow falls outside."></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="Play · Piano in the study" data-pause="Pause · Piano in the study" aria-label="Play · Piano in the study"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>Under One Lamp</b><small>Piano in the study</small></span>
+            <span class="track"><b>Under One Lamp</b><small><span class="scene-type">Soundscape · </span>Piano in the study</small></span>
             <audio src="study.m4a" controls preload="none" aria-label="Piano in the study"></audio>
           </figcaption>
         </figure>
@@ -71,7 +81,7 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
           <div class="art"><img src="pixel.jpg" loading="lazy" alt="A cat sits on the snowy platform. A train heads north along the coast."><img src="train.jpg" loading="lazy" alt=""></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="Play · Snow and distant rails" data-pause="Pause · Snow and distant rails" aria-label="Play · Snow and distant rails"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>Night Train</b><small>Snow and distant rails</small></span>
+            <span class="track"><b>Night Train</b><small><span class="scene-type">Soundscape · </span>Snow and distant rails</small></span>
             <audio src="train.m4a" controls preload="none" aria-label="Snow and distant rails"></audio>
           </figcaption>
         </figure>
@@ -99,7 +109,7 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
             <span class="waveform" aria-hidden="true"><i style="height:63%"></i><i style="height:49%"></i><i style="height:97%"></i><i style="height:93%"></i><i style="height:92%"></i><i style="height:75%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:74%"></i><i style="height:84%"></i><i style="height:83%"></i><i style="height:12%"></i><i style="height:40%"></i><i style="height:95%"></i><i style="height:79%"></i><i style="height:62%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:53%"></i><i style="height:60%"></i><i style="height:44%"></i><i style="height:16%"></i></span>
             <span class="time" aria-hidden="true">0:06</span>
           </a>
-          <audio src="sample-en.mp3" preload="none" aria-label="English · Google Gemini · Aoede"></audio>
+          <audio id="intro-voice" src="sample-en.mp3" preload="none" aria-label="English · Google Gemini · Aoede"></audio>
         </div>
       <div class="sample">
           <a class="listen" href="voice-zh.html" data-play="Play Lingxin" data-pause="Pause Lingxin" aria-label="Play Lingxin">

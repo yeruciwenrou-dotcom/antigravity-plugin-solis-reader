@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/seven-thousand-years.jpg">
 <meta property="og:image:alt" content="白龙娘和姬美奈隔着星空下的长桥，望向对方。">
 
-<link rel="stylesheet" href="home.css">
-<script defer src="home.js"></script>
+<link rel="stylesheet" href="home.css?v=2">
+<script defer src="home.js?v=2"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">跳到正文</a>
@@ -41,9 +41,19 @@
         <p>在 Google Antigravity 里听长回复，听到想改的地方，随手在原句旁写两笔。</p>
         <div class="actions">
           <a class="primary" href="#install"><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>安装插件</a>
-          <a class="movie" href="demo-zh.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>看演示<span>1:00</span></a>
+          <a class="preview" href="voice-zh.html" aria-controls="intro-voice" data-play="试听朗读 · 龙安灵心" data-pause="暂停朗读 · 龙安灵心" aria-label="试听朗读 · 龙安灵心">
+            <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg>
+            <span class="play">试听朗读</span><span class="pause">暂停朗读</span><span class="duration" aria-hidden="true">0:06</span>
+          </a>
+          <a class="movie" href="demo-zh.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>看演示<span class="duration">1:00</span></a>
         </div>
-        <div class="platforms">macOS <i></i> Windows <i></i> Linux</div>
+        <div class="platforms">
+          <span>macOS <i></i> Windows <i></i> Linux</span>
+          <span>
+            <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/INSTALL.zh-CN.md#用手机浏览器远程连接" title="用手机浏览器远程连接电脑"><svg class="icon phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>手机远程</a>
+            <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/LICENSE" title="代码按 MIT 许可开源"><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18"/></svg>代码开源</a>
+          </span>
+        </div>
       </div>
       <div class="gallery" role="group" aria-label="《入夜以后》插画与声景">
         <div aria-live="polite">
@@ -51,7 +61,7 @@
           <div class="art"><img src="seven-thousand-years.jpg" fetchpriority="high" alt="白龙娘和姬美奈隔着星空下的长桥，望向对方。"></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="播放 · 海边静琴" data-pause="暂停 · 海边静琴" aria-label="播放 · 海边静琴"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>七千年后</b><small>海边静琴</small></span>
+            <span class="track"><b>七千年后</b><small><span class="scene-type">声景 · </span>海边静琴</small></span>
             <audio src="gemini-study.m4a" controls preload="none" aria-label="海边静琴"></audio>
           </figcaption>
         </figure>
@@ -59,7 +69,7 @@
           <div class="art"><img src="under-one-lamp.jpg" loading="lazy" alt="窗外下着雪，白龙娘在读书，姬美奈趴在沙发上打游戏。"></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="播放 · 雪夜书房" data-pause="暂停 · 雪夜书房" aria-label="播放 · 雪夜书房"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>同一盏灯下</b><small>雪夜书房</small></span>
+            <span class="track"><b>同一盏灯下</b><small><span class="scene-type">声景 · </span>雪夜书房</small></span>
             <audio src="study.m4a" controls preload="none" aria-label="雪夜书房"></audio>
           </figcaption>
         </figure>
@@ -67,7 +77,7 @@
           <div class="art"><img src="pixel.jpg" loading="lazy" alt="小猫坐在亮着灯的站台上，列车沿着海岸向北开。"><img src="train.jpg" loading="lazy" alt=""></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="播放 · 落雪与远处的列车" data-pause="暂停 · 落雪与远处的列车" aria-label="播放 · 落雪与远处的列车"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
-            <span class="track"><b>雪夜慢车</b><small>落雪与远处的列车</small></span>
+            <span class="track"><b>雪夜慢车</b><small><span class="scene-type">声景 · </span>落雪与远处的列车</small></span>
             <audio src="train.m4a" controls preload="none" aria-label="落雪与远处的列车"></audio>
           </figcaption>
         </figure>
@@ -95,7 +105,7 @@
             <span class="waveform" aria-hidden="true"><i style="height:97%"></i><i style="height:69%"></i><i style="height:85%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:80%"></i><i style="height:84%"></i><i style="height:93%"></i><i style="height:66%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:10%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:75%"></i><i style="height:89%"></i><i style="height:60%"></i><i style="height:77%"></i><i style="height:55%"></i><i style="height:67%"></i><i style="height:59%"></i><i style="height:36%"></i></span>
             <span class="time" aria-hidden="true">0:06</span>
           </a>
-          <audio src="sample-zh.mp3" preload="none" aria-label="中文 · 阿里云百炼 · 龙安灵心"></audio>
+          <audio id="intro-voice" src="sample-zh.mp3" preload="none" aria-label="中文 · 阿里云百炼 · 龙安灵心"></audio>
         </div>
       <div class="sample">
           <a class="listen" href="voice-en.html" data-play="试听 Aoede" data-pause="暂停 Aoede" aria-label="试听 Aoede">
