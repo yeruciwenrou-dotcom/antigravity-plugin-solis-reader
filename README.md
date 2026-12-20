@@ -9,7 +9,7 @@
 
 <p align="center"><strong><a href="docs/INSTALL.md#install-and-set-up-with-your-agent">Install with your agent</a></strong> · <a href="docs/INSTALL.md#manual-installation">Manual install</a> · <a href="docs/VOICES.md">Voice samples</a></p>
 
-<p align="center"><sub>Google AI Pro and Ultra members can use $10&#8288;–&#8288;$100 in monthly developer credits for Gemini&nbsp;voices. <a href="https://me.developers.google.com/benefits">Claim on Google</a>&nbsp;·&nbsp;<a href="docs/VOICES.md#gemini">Set up</a></sub></p>
+<p align="center"><sub><strong>Tip</strong> On Google AI Pro or Ultra? Your plan’s $10&#8288;–&#8288;$100 in monthly developer credits can cover Gemini&nbsp;voices. <a href="https://me.developers.google.com/benefits">Claim on Google</a>&nbsp;·&nbsp;<a href="docs/VOICES.md#gemini">Set up</a></sub></p>
 
 <p align="center"><strong><a href="https://github.com/user-attachments/assets/f3b658f7-d273-4b5d-a134-57ed6967363c">▶ Play with sound</a></strong> &nbsp;·&nbsp; <a href="docs/FILMS.md#english">Demo transcript</a></p>
 
