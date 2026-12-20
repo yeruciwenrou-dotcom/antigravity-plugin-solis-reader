@@ -328,3 +328,23 @@ footer { background: #0b0e1b; color: #d9d9e3 }
 @media (min-width: 761px) and (max-width: 1020px), (max-width: 480px) {
   .scene-type { display: none }
 }
+
+/* Leave room for the demo on phones with less vertical space. */
+@media (max-width: 760px) and (max-height: 740px) {
+  header.wrap { min-height: 60px }
+  .hero { padding-block: 21px 26px; gap: 16px }
+  .intro h1 { margin-block: 12px }
+  :lang(en) .intro h1 { font-size: clamp(40px, 12vw, 54px) }
+  .intro p { line-height: 1.55 }
+  .actions { margin-top: 17px }
+  .platforms { margin-top: 7px }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  header.wrap { min-height: 54px }
+  .hero { padding-block: 16px 22px; gap: 12px }
+  .intro h1 { margin-block: 10px }
+  :lang(en) .intro h1 { font-size: min(9.25vw, 48px); line-height: 1.12 }
+  :lang(en) .intro h1 br { display: none }
+  .intro p { font-size: 15px }
+  .actions { margin-top: 14px }
+}
