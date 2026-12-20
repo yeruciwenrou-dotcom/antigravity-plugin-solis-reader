@@ -1,7 +1,7 @@
 <a name="solis-reader"></a>
 <h1 align="center"><img src="assets/logo.png" alt="Solis Reader logo" width="42" height="42" align="middle" /> Antigravity Read-Aloud Plugin · Solis Reader</h1>
 
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md#solis-reader">简体中文</a></p>
+<p align="center"><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/?lang=en">Website</a> &nbsp;·&nbsp; <strong>English</strong> · <a href="README.zh-CN.md#solis-reader">简体中文</a></p>
 
 <p align="center">Listen to long replies in Google Antigravity. Write or sketch beside the sentence you want to change.</p>
 

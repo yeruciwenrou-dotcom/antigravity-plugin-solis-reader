@@ -1,7 +1,7 @@
 <a name="solis-reader"></a>
 <h1 align="center"><img src="assets/logo.png" alt="Solis Reader 标识" width="42" height="42" align="middle" /> 反重力朗读插件 · Solis Reader</h1>
 
-<p align="center"><a href="README.md#solis-reader">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
+<p align="center"><a href="https://yeruciwenrou-dotcom.github.io/antigravity-plugin-solis-reader/zh.html">项目官网</a> &nbsp;·&nbsp; <a href="README.md#solis-reader">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
 
 <p align="center">在 Google Antigravity 里听长回复，听到想改的地方，随手在原句旁写两笔。</p>
 
