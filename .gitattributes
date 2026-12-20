@@ -1,0 +1,3 @@
+# Preserve the published byte streams used for release verification.
+vendor/ext-apps.js -text
+docs/licenses/*.txt -text

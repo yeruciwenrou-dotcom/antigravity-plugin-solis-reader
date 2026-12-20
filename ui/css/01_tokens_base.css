@@ -1,0 +1,142 @@
+/* Design tokens, light/dark themes, base reset & root frame. */
+
+:root {
+  color-scheme: light;
+  /* Warm Cotton-Rag Printed Book Light Palette (Page-2 Editorial Grammar, Zero LED Glare) */
+  --bg: #f3efe6;
+  --bg-center: #f6f2ea;
+  --bg-edge: #eae4d8;
+  --bg-elev: #eae4d8;
+  --bg-hover: rgba(31, 35, 43, 0.055);
+  --bg-selected: rgba(180, 116, 65, 0.095);
+  --fg: #1f232b;
+  --fg-2: #5b564e;
+  --fg-3: #8c857a;
+  --fg-dim: rgba(31, 35, 43, 0.45);
+  --ink-accent: #b47441;
+  --ink-accent-soft: rgba(180, 116, 65, 0.11);
+  --rule-hairline: rgba(118, 108, 94, 0.24);
+  --line: rgba(31, 35, 43, 0.085);
+  --line-strong: rgba(31, 35, 43, 0.16);
+  --orb-bg: #22252c;
+  --orb-fg: #f6f2ea;
+  --orb-shadow: 0 8px 22px rgba(31, 35, 43, 0.15);
+  --track-fill: #22252c;
+  --track-rest: rgba(31, 35, 43, 0.14);
+  --accent: #22252c;
+  --accent-soft: rgba(31, 35, 43, 0.08);
+  --sheet-bg: rgba(246, 242, 234, 0.98);
+  --sheet-border: rgba(31, 35, 43, 0.11);
+  --sheet-shadow: 0 18px 46px rgba(31, 35, 43, 0.15);
+  --pill-bg: rgba(246, 242, 234, 0.94);
+  --pill-border: rgba(31, 35, 43, 0.13);
+  --dot-live: #1f8a68;
+  --danger: #b8372e;
+  --ui-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --ui-book-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Georgia", "Times New Roman", serif;
+  --ui-read: "PingFang SC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --ui-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Soft Matte Charcoal Linen Night-Book Palette */
+  --bg: #17181b;
+  --bg-center: #1b1d21;
+  --bg-edge: #131417;
+  --bg-elev: #212328;
+  --bg-hover: rgba(231, 226, 216, 0.065);
+  --bg-selected: rgba(212, 150, 96, 0.13);
+  --fg: #e7e2d8;
+  --fg-2: #9f988d;
+  --fg-3: #6f6a62;
+  --fg-dim: rgba(231, 226, 216, 0.42);
+  --ink-accent: #d49660;
+  --ink-accent-soft: rgba(212, 150, 96, 0.13);
+  --rule-hairline: rgba(231, 226, 216, 0.16);
+  --line: rgba(231, 226, 216, 0.09);
+  --line-strong: rgba(231, 226, 216, 0.16);
+  --orb-bg: #e7e2d8;
+  --orb-fg: #17181b;
+  --orb-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --track-fill: #e7e2d8;
+  --track-rest: rgba(231, 226, 216, 0.16);
+  --accent: #e7e2d8;
+  --accent-soft: rgba(231, 226, 216, 0.10);
+  --sheet-bg: rgba(27, 29, 33, 0.97);
+  --sheet-border: rgba(231, 226, 216, 0.11);
+  --sheet-shadow: 0 20px 54px rgba(0, 0, 0, 0.56);
+  --pill-bg: rgba(31, 33, 37, 0.90);
+  --pill-border: rgba(231, 226, 216, 0.14);
+  --dot-live: #6dd4b0;
+  --danger: #eb857b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #17181b;
+    --bg-center: #1b1d21;
+    --bg-edge: #131417;
+    --bg-elev: #212328;
+    --bg-hover: rgba(231, 226, 216, 0.065);
+    --bg-selected: rgba(212, 150, 96, 0.13);
+    --fg: #e7e2d8;
+    --fg-2: #9f988d;
+    --fg-3: #6f6a62;
+    --fg-dim: rgba(231, 226, 216, 0.42);
+    --ink-accent: #d49660;
+    --ink-accent-soft: rgba(212, 150, 96, 0.13);
+    --rule-hairline: rgba(231, 226, 216, 0.16);
+    --line: rgba(231, 226, 216, 0.09);
+    --line-strong: rgba(231, 226, 216, 0.16);
+    --orb-bg: #e7e2d8;
+    --orb-fg: #17181b;
+    --orb-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+    --track-fill: #e7e2d8;
+    --track-rest: rgba(231, 226, 216, 0.16);
+    --accent: #e7e2d8;
+    --accent-soft: rgba(231, 226, 216, 0.10);
+    --sheet-bg: rgba(27, 29, 33, 0.97);
+    --sheet-border: rgba(231, 226, 216, 0.11);
+    --sheet-shadow: 0 20px 54px rgba(0, 0, 0, 0.56);
+    --pill-bg: rgba(31, 33, 37, 0.90);
+    --pill-border: rgba(231, 226, 216, 0.14);
+    --dot-live: #6dd4b0;
+    --danger: #eb857b;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button, select, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ── Root Frame ── */
+.app {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.app[data-view="player"] {
+  background: radial-gradient(96% 78% at 50% 34%, var(--bg-center) 0%, var(--bg) 62%, var(--bg-edge) 100%);
+}

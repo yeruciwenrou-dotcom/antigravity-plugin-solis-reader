@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solis Reader</title>
+  <style>
+/*__APP_STYLES__*/
+  </style>
+</head>
+<body>
+  <div id="appRoot" class="app" data-view="player" data-space="scenic" data-scene="">
+    <!-- Scene art and motion under the scrim -->
+    <div id="sceneArtLayer" class="scene-art-layer" aria-hidden="true">
+      <div id="sceneVisualStage" class="scene-visual-stage">
+        <div id="sceneSinglePanel" class="scene-panel is-single">
+          <img id="sceneImgA" class="scene-panel-img is-front" alt="" draggable="false" />
+          <img id="sceneImgB" class="scene-panel-img" alt="" draggable="false" />
+          <canvas id="sceneMotionCanvas" class="scene-motion-canvas" width="0" height="0"></canvas>
+        </div>
+        <div id="sceneDiptychWrap" class="scene-diptych-wrap" hidden>
+          <div id="diptychLeftPanel" class="scene-panel scene-diptych-panel" data-side="left">
+            <img id="diptychLeftImg" class="scene-panel-img is-front" alt="" draggable="false" />
+            <canvas id="diptychLeftCanvas" class="scene-motion-canvas" width="0" height="0"></canvas>
+          </div>
+          <div id="diptychRightPanel" class="scene-panel scene-diptych-panel" data-side="right">
+            <img id="diptychRightImg" class="scene-panel-img is-front" alt="" draggable="false" />
+            <canvas id="diptychRightCanvas" class="scene-motion-canvas" width="0" height="0"></canvas>
+          </div>
+        </div>
+        <div id="sceneFinaleStage" class="scene-finale-stage" hidden></div>
+      </div>
+      <div class="scene-art-scrim"></div>
+    </div>
+    <canvas id="auraCanvas" class="aura-canvas" width="0" height="0"></canvas>
+
+    <!-- Space switcher -->
+    <header class="topbar">
+      <div id="spaceTabs" class="space-tabs" role="tablist" aria-label="空间切换">
+        <span class="space-tab-thumb" aria-hidden="true"></span>
+        <button id="spaceScenicBtn" class="space-tab is-on" type="button" role="tab" aria-selected="true" title="赏景 (V / 右键)">赏景</button>
+        <button id="spaceReadBtn" class="space-tab" type="button" role="tab" aria-selected="false" title="阅读和批注 (V / 右键)">阅读</button>
+      </div>
+      <div id="topbarSpacer" class="topbar-spacer" title="轻点空白处切回赏景"></div>
+
+      <!-- Scenic voice controls -->
+      <div id="scenicVoicePill" class="scenic-voice-pill" hidden>
+        <button id="scenicVoicePosBtn" class="scenic-v-pos" type="button" title="点击进入阅读查看全部历史"></button>
+        <button id="scenicVoicePrevBtn" class="scenic-v-btn" type="button" title="上一条回复">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="scenicVoicePlayBtn" class="scenic-v-btn scenic-v-play" type="button" title="朗读 / 暂停">
+          <span id="scenicVoiceDot" class="scenic-tts-dot"></span>
+          <span id="scenicVoiceIcon" class="scenic-v-ico"></span>
+        </button>
+        <button id="scenicVoiceNextBtn" class="scenic-v-btn" type="button" title="下一条回复">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Reader tools -->
+      <button id="themeToggleBtn" class="icon-btn read-only-ctrl" type="button" title="切换书页外观：暖棉纸 / 夜炭纸 / 氛围">
+        <svg id="themeIcon" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button id="notesToggleBtn" class="icon-btn read-only-ctrl" type="button" title="查看笔记、回听原句或导出音频 (N)">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span id="notesBadge" class="icon-badge" hidden>0</span>
+      </button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="声音设置和音频缓存">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.1" fill="currentColor"/><circle cx="15" cy="12" r="2.1" fill="currentColor"/><circle cx="11" cy="18" r="2.1" fill="currentColor"/></svg>
+      </button>
+      <button id="stopEverywhere" type="button" class="session-stop" title="停止所有窗口的声音">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2.4" fill="currentColor"/></svg>
+        <span>全部停止</span>
+      </button>
+    </header>
+
+    <!-- First-use voice guide -->
+    <div id="voiceGuideBanner" class="voice-guide-banner" role="status" hidden>
+      <span class="voice-guide-spark" aria-hidden="true">✦</span>
+      <span id="voiceGuideText" class="voice-guide-text"></span>
+      <div class="voice-guide-actions">
+        <button id="voiceGuideActionBtn" class="voice-guide-cta" type="button"></button>
+        <button id="voiceGuideCloseBtn" class="voice-guide-close" type="button" title="不再提示" aria-label="关闭">×</button>
+      </div>
+    </div>
+
+    <!-- Reading and Scenic -->
+    <main id="playerView" class="player-view">
+      <!-- Reading -->
+      <div id="readSpaceLayer" class="space-layer read-space-layer">
+        <!-- Conversation header -->
+        <div id="readSubbar" class="read-subbar">
+          <div class="read-subbar-left">
+            <button id="prevConvJumpBtn" class="prev-conv-btn" type="button" hidden title="返回上一个对话">↩</button>
+            <button id="convTriggerBtn" class="conv-trigger" type="button" title="搜索与切换全部对话">
+              <span id="convTriggerLabel" class="conv-trigger-label">加载中…</span>
+              <svg class="conv-chevron ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="read-subbar-right">
+            <button id="followBtn" class="follow-pill" type="button" hidden title="跟随当前对话">跟随当前</button>
+            <button id="openPasteBtn" class="follow-pill" type="button">粘贴文本</button>
+            <button id="bookHeaderMeta" class="book-header-meta" type="button" title="查看全部历史回复或粘贴朗读"></button>
+          </div>
+        </div>
+
+        <div id="newReplyWrap" class="new-pill-wrap" hidden>
+          <button id="newReplyPill" class="new-pill" type="button">
+            <span class="new-pill-dot"></span>
+            <span id="newReplyPreview" class="new-pill-txt"></span>
+            <span class="new-pill-cta">读最新</span>
+          </button>
+        </div>
+
+        <!-- Voice playing in another window -->
+        <div id="remoteFocusWrap" class="new-pill-wrap" hidden>
+          <div class="new-pill remote-focus-pill" role="status">
+            <span class="new-pill-dot"></span>
+            <span id="remoteFocusText" class="new-pill-txt">正在另一窗口朗读</span>
+            <button id="remoteJumpBtn" class="remote-pill-cta" type="button" hidden title="返回正在朗读的对话">跳回</button>
+            <button id="remotePauseBtn" class="remote-pill-cta" type="button" title="暂停另一个窗口的朗读，保留进度">暂停</button>
+          </div>
+        </div>
+
+        <!-- Revision summary for this reply -->
+        <div id="draftReviewBar" class="draft-review-bar" hidden>
+          <div class="draft-review-left">
+            <span id="draftReviewDot" class="draft-review-dot"></span>
+            <span id="draftReviewCount" class="draft-review-count">本稿 0 处待改</span>
+          </div>
+          <div class="draft-review-actions">
+            <button id="draftToggleInlineBtn" class="draft-bar-btn" type="button" title="收起或展开正文内联便签">收起便签</button>
+            <button id="draftSendRevisionBtn" class="draft-bar-btn primary" type="button" title="按原文顺序把待改批注加入对话草稿">添加待改批注 ↗</button>
+          </div>
+        </div>
+
+        <div id="readStage" class="stage" title="未选中文字时，轻点空白处或右键返回赏景">
+          <div id="lyricsStage" class="lyrics-scroll"></div>
+        </div>
+
+        <!-- Reading time and page controls -->
+        <div id="bookFolioBar" class="book-folio-bar">
+          <button id="bookColophonBtn" class="book-colophon-btn" type="button" title="查看全部历史回复或粘贴文稿"></button>
+          <div id="replyNav" class="reply-nav" hidden>
+            <button id="prevReplyBtn" class="reply-step-btn" type="button" title="翻向前一篇回复 (Shift+←)">
+              <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="replyPosBtn" class="reply-pos-btn" type="button" title="打开本对话全部历史回复与粘贴文稿"></button>
+            <button id="nextReplyBtn" class="reply-step-btn" type="button" title="翻向后一篇回复 (Shift+→)">
+              <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Playback controls -->
+        <div id="readControls" class="controls">
+          <div class="progress-wrap">
+            <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="朗读进度" />
+            <div class="time-row">
+              <span id="timeCur">0:00</span>
+              <span id="speechWait" role="status"></span>
+              <span id="timeDur">0:00</span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="rewindBtn" class="skip-btn" type="button" title="后退 10 秒 (←)" disabled>
+              <svg class="ico" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12" y="15" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.2" font-weight="600" font-family="ui-sans-serif, -apple-system, sans-serif">10</text></svg>
+            </button>
+            <button id="heroPlayBtn" class="hero-play" type="button" title="朗读 / 暂停 (空格)">
+              <svg class="ico-fill" viewBox="0 0 24 24"><polygon points="7.5 4.2 19.8 12 7.5 19.8 7.5 4.2"/></svg>
+            </button>
+            <button id="forwardBtn" class="skip-btn" type="button" title="前进 10 秒 (→)" disabled>
+              <svg class="ico" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.2" font-weight="600" font-family="ui-sans-serif, -apple-system, sans-serif">10</text></svg>
+            </button>
+          </div>
+
+          <div class="micro-bar">
+            <button id="rateTrigger" class="micro-btn" type="button" title="点击切换倍速">1.0×</button>
+            <span class="micro-sep">·</span>
+            <div class="ambient-couple-pill">
+              <button id="readAmbientToggleBtn" class="ambient-dot-btn" type="button" title="播放或暂停环境声">
+                <span id="companionLiveDot" class="micro-dot"></span>
+              </button>
+              <button id="sceneTrigger" class="micro-btn" type="button" title="调整声景混音、微动效与定时柔淡">
+                <span id="sceneTriggerLabel">声景</span>
+              </button>
+            </div>
+            <span class="micro-sep">·</span>
+            <button id="engineTrigger" class="micro-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="更换声音和朗读风格">本机</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenic -->
+      <div id="scenicSpaceLayer" class="space-layer scenic-space-layer" aria-hidden="false">
+        <div id="scenicRemoteWrap" class="scenic-remote-wrap" hidden>
+          <div class="new-pill remote-focus-pill" role="status">
+            <span class="new-pill-dot"></span>
+            <span id="scenicRemoteText" class="new-pill-txt">正在另一窗口朗读</span>
+            <button id="scenicRemoteJumpBtn" class="remote-pill-cta" type="button" hidden>跳回</button>
+            <button id="scenicRemotePauseBtn" class="remote-pill-cta" type="button">暂停</button>
+          </div>
+        </div>
+        <div id="scenicStage" class="scenic-stage">
+          <button id="scenicPrevBtn" class="scenic-arrow left" type="button" title="上一个微景 (←)">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div id="scenicCanvasTap" class="scenic-canvas-tap" title="轻点或右键查看正文和批注"></div>
+          <button id="scenicNextBtn" class="scenic-arrow right" type="button" title="下一个微景 (→)">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Timed subtitles -->
+        <div id="scenicSubtitle" class="scenic-subtitle" hidden aria-live="polite" title="轻点回到正在读的这句">
+          <span class="scenic-sub-orn left" aria-hidden="true"></span>
+          <span id="scenicSubtitleText" class="scenic-sub-text"></span>
+          <span class="scenic-sub-orn right" aria-hidden="true"></span>
+        </div>
+
+        <!-- Artwork details -->
+        <aside id="artPlaqueCard" class="art-plaque-card" hidden aria-label="画作题记">
+          <div class="art-plaque-head">
+            <span id="artPlaqueCollection" class="art-plaque-col">卷一 · 入夜八景</span>
+            <button id="artPlaqueCloseBtn" class="icon-btn" type="button" title="收起题记">
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div id="artPlaqueTitle" class="art-plaque-title"></div>
+          <div id="artPlaqueMedium" class="art-plaque-medium"></div>
+          <p id="artPlaqueStory" class="art-plaque-story"></p>
+          <p id="artPlaqueStage" class="art-plaque-stage"></p>
+          <div id="artPlaqueActions" class="art-plaque-actions" hidden>
+            <button id="artPlaqueReadBtn" class="art-plaque-btn" type="button">读故事</button>
+            <button id="artPlaqueSpeakBtn" class="art-plaque-btn primary" type="button">朗读这篇故事 ▶</button>
+          </div>
+        </aside>
+
+        <!-- Scenic controls -->
+        <div id="scenicDock" class="scenic-dock">
+          <div id="scenicCaptionRow" class="scenic-caption-row">
+            <button id="scenicArtTitleBtn" class="scenic-art-title-btn" type="button" title="查看这个系列的画">
+              <span id="scenicArtTitle" class="scenic-art-title">星夜 · 姬美奈</span>
+              <span id="scenicSeriesBadge" class="scenic-series-badge" hidden>1/2</span>
+            </button>
+            <button id="scenicStoryBtn" class="scenic-mini-chip" type="button" hidden>读故事</button>
+            <div id="scenicVariantSeg" class="scenic-variant-seg" hidden role="group" aria-label="右幅翻页">
+              <button type="button" class="scenic-var-btn is-on" data-variant="game">掌机</button>
+              <button type="button" class="scenic-var-btn" data-variant="crunch">咔嚓</button>
+              <button type="button" class="scenic-var-btn" data-variant="glance">薯片</button>
+            </div>
+            <button id="scenicDiptychBtn" class="scenic-mini-chip" type="button" hidden title="切换单幅和双幅">双幅</button>
+            <button id="scenicPlaqueBtn" class="scenic-plaque-btn" type="button" title="展开当前画作题记与短篇">
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </button>
+          </div>
+          <div class="scenic-strip-anchor">
+            <!-- Scene picker anchored to the active room -->
+            <div id="sceneTreePop" class="scene-tree-pop" hidden role="dialog" aria-label="选择这个系列中的画">
+              <div id="sceneTreeHead" class="scene-tree-head"></div>
+              <div id="sceneTreeGrid" class="scene-tree-grid"></div>
+              <span class="scene-tree-stem" aria-hidden="true"></span>
+            </div>
+            <div id="scenicStrip" class="scenic-strip" role="tablist" aria-label="切换场景">
+              <button type="button" class="scenic-pill" data-room="gemini" data-branches="4"><span class="pill-txt">七千年</span><span class="pill-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+              <button type="button" class="scenic-pill" data-room="train" data-branches="2"><span class="pill-txt">雪夜</span><span class="pill-dots" aria-hidden="true"><i></i><i></i></span></button>
+              <button type="button" class="scenic-pill" data-room="rain" data-branches="2"><span class="pill-txt">雨夜</span><span class="pill-dots" aria-hidden="true"><i></i><i></i></span></button>
+              <button type="button" class="scenic-pill" data-room="fireplace" data-branches="2"><span class="pill-txt">篝火</span><span class="pill-dots" aria-hidden="true"><i></i><i></i></span></button>
+              <button type="button" class="scenic-pill" data-room="vinyl" data-branches="2"><span class="pill-txt">黑胶</span><span class="pill-dots" aria-hidden="true"><i></i><i></i></span></button>
+              <button type="button" class="scenic-pill" data-room="salt" data-branches="3"><span class="pill-txt">盐谷</span><span class="pill-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+              <button id="scenicCustomPill" type="button" class="scenic-pill scenic-custom-pill" data-room="__custom__" data-branches="2" hidden title="展开本机自定义画夹"><span class="pill-txt">自选</span><span class="pill-dots" aria-hidden="true"><i></i><i></i></span></button>
+            </div>
+          </div>
+          <div class="scenic-audio-bar">
+            <button id="scenicSoundBtn" class="scenic-sound-orb" type="button" title="播放或暂停声景（未朗读时可按空格）">
+              <svg id="scenicSoundIcon" class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <input id="scenicVolSlider" class="scrubber scenic-vol" type="range" min="0" max="100" step="1" value="20" aria-label="环境声景音量" />
+            <span id="scenicVolVal" class="scenic-vol-val">20%</span>
+            <button id="scenicMixerBtn" class="scenic-mixer-btn" type="button" title="双景柔混、雪量与本地画夹/轻音乐">调音</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- History and paste -->
+    <section id="listView" class="list-view" hidden aria-label="历史回复与粘贴文字">
+      <div class="list-subbar">
+        <div class="tabs" role="group" aria-label="朗读来源">
+          <button type="button" id="repliesBtn" class="tab-btn" aria-pressed="true">对话回复 <span class="tab-count" id="replyCount">0</span></button>
+          <button type="button" id="modeBtn" class="tab-btn" aria-pressed="false">粘贴文字</button>
+        </div>
+        <button id="backPlayerBtn" class="back-player-btn" type="button">返回播放</button>
+      </div>
+
+      <div class="list-scroll">
+        <div id="streamWrap" class="stream-wrap">
+          <div id="stream" class="stream">
+            <div class="lyric-empty">加载中…</div>
+          </div>
+          <div id="loadMoreMsgsWrap" class="load-more-wrap" hidden>
+            <button id="loadMoreMsgsBtn" class="load-more-btn" type="button">加载更早回复</button>
+          </div>
+        </div>
+
+        <div id="pasteSheet" class="paste-sheet" hidden>
+          <textarea id="pasteInput" aria-label="要朗读的文字" class="textarea" placeholder="贴入任意中英文论文段落、随笔或笔记…"></textarea>
+          <div id="pastePrivacy" role="status"></div>
+          <div class="paste-foot">
+            <span id="pasteCount">0 字</span>
+            <div class="s-row">
+              <button id="pasteCancelBtn" class="s-btn" type="button">取消</button>
+              <button id="pasteClearBtn" class="s-btn" type="button">清空</button>
+              <button id="pasteReadBtn" class="s-btn" type="button">仅阅读</button>
+              <button id="pastePlayBtn" class="s-btn s-btn-solid" type="button">开始朗读</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Conversation search -->
+  <div id="convBackdrop" class="sheet-backdrop" hidden></div>
+  <div id="convSheet" class="conv-sheet" hidden role="dialog" aria-label="切换对话">
+    <div class="conv-sheet-head">
+      <span id="convSheetTitle" class="conv-sheet-title">切换对话</span>
+      <div class="s-row" style="gap:6px;">
+        <button id="convPasteQuickBtn" class="sheet-config-pill" type="button" title="粘贴文章、邮件或草稿，朗读或批注">贴稿朗读</button>
+        <button id="convCloseBtn" class="icon-btn" style="width:24px;height:24px;" type="button" title="关闭">
+          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="conv-search-wrap">
+      <input id="convSearchInput" class="conv-search-input" type="search" placeholder="搜索全部对话标题…" autocomplete="off" />
+    </div>
+    <div id="convList" class="conv-list"></div>
+    <div id="loadMoreConvsWrap" class="load-more-wrap compact" hidden>
+      <button id="loadMoreConvsBtn" class="load-more-btn" type="button">加载更多对话</button>
+    </div>
+  </div>
+
+  <!-- Soundscape mixer -->
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <div id="sceneSheet" class="scene-sheet" hidden role="dialog" aria-label="声景与专注陪伴">
+    <div class="sheet-head">
+      <div class="sheet-head-left">
+        <span class="sheet-title">声景与专注陪伴</span>
+        <span id="sceneNotice" class="sheet-status" role="status"></span>
+      </div>
+      <button id="companionToggleBtn" class="companion-pill" type="button" title="单独播放声景">
+        <span class="companion-dot"></span>
+        <span id="companionToggleLabel">专注常驻</span>
+      </button>
+      <button type="button" id="mixCloseBtn" class="icon-btn sheet-close">×</button>
+    </div>
+
+    <div id="sceneGrid" class="scene-grid">
+      <button type="button" class="scene-chip" data-scene="">无声景</button>
+      <button type="button" class="scene-chip" data-scene="train">雪夜慢车</button>
+      <button type="button" class="scene-chip" data-scene="rain">雨夜窗边</button>
+      <button type="button" class="scene-chip" data-scene="fireplace">深夜篝火</button>
+      <button type="button" class="scene-chip" data-scene="vinyl">黑胶夜话</button>
+      <button type="button" class="scene-chip" data-scene="salt">盐海夜航</button>
+      <button type="button" class="scene-chip" data-scene="gemini">七千年后</button>
+      <button type="button" class="scene-chip" data-scene="study">灯下书房</button>
+    </div>
+
+    <div id="sceneControls" class="vol-row" hidden>
+      <span>主声景</span>
+      <input id="sceneVolume" class="scrubber" type="range" min="0" max="100" step="1" value="20" aria-label="主声景音量" />
+      <span id="scenePercent" class="vol-val">20%</span>
+      <button id="scenePreview" class="sheet-preview-btn" type="button">试听</button>
+    </div>
+
+    <!-- Snow scenes only -->
+    <div id="snowAmountRow" class="art-control-row" hidden>
+      <span class="layer-label">雪量调节</span>
+      <div id="snowAmountSeg" class="s-row">
+        <button type="button" class="sheet-toggle-btn snow-chip" data-snow="0.45">微雪</button>
+        <button type="button" class="sheet-toggle-btn snow-chip" data-snow="1">中雪</button>
+        <button type="button" class="sheet-toggle-btn snow-chip is-on" data-snow="2.6">大雪</button>
+      </div>
+    </div>
+
+    <!-- Dual-Scene Soft Mix + Warm Pad -->
+    <div class="sheet-divider"></div>
+    <div class="layer-block">
+      <div class="layer-head">
+        <span class="layer-label">叠景柔混</span>
+        <select id="layerSceneSelect" class="mini-select" aria-label="选择叠加声景">
+          <option value="">不叠加</option>
+          <option value="pad">廊灯吉他（指弹木吉他）</option>
+          <option value="train">雪夜慢车</option>
+          <option value="rain">雨夜窗边</option>
+          <option value="fireplace">深夜篝火</option>
+          <option value="vinyl">黑胶夜话</option>
+          <option value="salt">盐海夜航（32s 盐风起锚）</option>
+          <option value="gemini">七千年后（海边静琴）</option>
+          <option value="study">灯下书房（深冬静琴）</option>
+        </select>
+      </div>
+      <div id="layerVolRow" class="vol-row" hidden>
+        <span>叠景量</span>
+        <input id="layerVolume" class="scrubber" type="range" min="0" max="100" step="1" value="25" aria-label="叠景音量" />
+        <span id="layerPercent" class="vol-val">25%</span>
+      </div>
+    </div>
+
+    <!-- Motion, subtitles and audio focus -->
+    <div id="artControlRow" class="art-control-row">
+      <span class="layer-label">动效与体验</span>
+      <div class="s-row">
+        <button id="sheetMotionToggle" class="sheet-toggle-btn" type="button" title="开关《入夜以后》手绘粒子与光影动效">微动效</button>
+        <button id="sheetSubtitleToggle" class="sheet-toggle-btn" type="button" title="赏景时在画面下方显示正在读的那句话">微字幕</button>
+        <button id="crossWindowToggle" class="sheet-toggle-btn is-on" type="button" title="切换窗口时继续播放，隐藏所有阅读器后停止">跨窗续播</button>
+      </div>
+    </div>
+
+    <!-- Local gallery -->
+    <div class="sheet-divider"></div>
+    <div class="music-block">
+      <div class="music-head">
+        <span class="layer-label">自定义本地画夹</span>
+        <span id="customArtLabel" class="music-track-name">未设置目录</span>
+      </div>
+      <div id="customArtControls" class="music-controls" hidden>
+        <div class="music-btns">
+          <button id="customArtPrevBtn" class="music-btn" type="button" title="上一张本地图片">‹</button>
+          <button id="customArtToggleBtn" class="music-btn" type="button">切至画夹</button>
+          <button id="customArtNextBtn" class="music-btn" type="button" title="下一张本地图片">›</button>
+        </div>
+        <span class="s-hint" style="margin-left:auto;">搭配当前声景</span>
+      </div>
+      <div id="customArtEmptyHint" class="music-empty-hint">
+        <button id="openCustomArtConfigBtn" class="sheet-config-pill" type="button">指定本地图片目录 · JPG / PNG / WebP ↗</button>
+      </div>
+    </div>
+
+    <!-- Local Focus Music Mini-Player -->
+    <div class="sheet-divider"></div>
+    <div class="music-block">
+      <div class="music-head">
+        <span class="layer-label">本地轻音乐</span>
+        <span id="musicTrackLabel" class="music-track-name">未设置目录</span>
+      </div>
+      <div id="musicControls" class="music-controls" hidden>
+        <div class="music-btns">
+          <button id="musicPrevBtn" class="music-btn" type="button" title="上一曲">‹</button>
+          <button id="musicPlayBtn" class="music-btn primary" type="button" title="播放 / 暂停本地轻音乐">播放</button>
+          <button id="musicNextBtn" class="music-btn" type="button" title="下一曲">›</button>
+        </div>
+        <input id="musicVolume" class="scrubber" type="range" min="0" max="100" step="1" value="40" aria-label="轻音乐音量" />
+        <span id="musicPercent" class="vol-val">40%</span>
+      </div>
+      <div id="musicEmptyHint" class="music-empty-hint">
+        <button id="openMusicConfigBtn" class="sheet-config-pill" type="button">指定本地轻音乐目录 · MP3 / M4A / FLAC ↗</button>
+      </div>
+    </div>
+
+    <!-- Sleep timer -->
+    <div class="sheet-divider"></div>
+    <div id="sleepTimerRow" class="art-control-row">
+      <span class="layer-label">定时柔淡 <span id="sleepTimerBadge" class="sleep-timer-badge" hidden></span></span>
+      <div id="sleepTimerSeg" class="s-row">
+        <button type="button" class="sheet-toggle-btn sleep-chip is-on" data-mins="0">关</button>
+        <button type="button" class="sheet-toggle-btn sleep-chip" data-mins="15">15m</button>
+        <button type="button" class="sheet-toggle-btn sleep-chip" data-mins="30">30m</button>
+        <button type="button" class="sheet-toggle-btn sleep-chip" data-mins="60">60m</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice picker -->
+  <div id="engineMenuBackdrop" class="sheet-backdrop" hidden></div>
+  <div id="engineMenu" class="voice-sheet" hidden role="dialog" aria-label="朗读声音与音色">
+    <div class="voice-sheet-head">
+      <div class="sheet-head-left">
+        <span class="sheet-title">朗读声音</span>
+        <span id="voiceSheetStatus" class="sheet-status"></span>
+      </div>
+      <button id="engineMenuSettingsBtn" class="voice-sheet-config-btn" type="button" title="配置更多引擎与 API 密钥">引擎与密钥 ↗</button>
+      <button type="button" id="voiceCloseBtn" class="icon-btn sheet-close" aria-label="关闭">×</button>
+    </div>
+    <div id="voiceEngineTabs" class="voice-engine-tabs" role="tablist" aria-label="已就绪语音引擎"></div>
+    <div id="voiceSubControls" class="voice-sub-controls" hidden></div>
+    <div id="engineMenuList" class="voice-list" role="listbox" aria-label="选择朗读音色"></div>
+    <div class="sheet-divider"></div>
+    <label class="voice-sheet-foot">
+      <span class="voice-foot-copy">
+        <span class="voice-foot-title">新回复自动跟播</span>
+        <span class="voice-foot-desc">按收到的顺序朗读新回复</span>
+      </span>
+      <input id="voiceAutoReadSwitch" class="s-switch" type="checkbox" />
+    </label>
+  </div>
+
+  <!-- Settings -->
+  <section role="dialog" id="settingsPanel" class="settings-overlay" hidden aria-label="声音与偏好设置">
+    <div class="settings-head">
+      <div class="settings-head-titles">
+        <h2>声音与偏好</h2>
+        <span id="settingsSubtitle" class="settings-subtitle"></span>
+      </div>
+      <button id="closeSettingsBtn" class="icon-btn" type="button" title="关闭设置">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+      <button type="button" id="welcomeReopen">试听演示音色</button>
+      <!-- Chapter 1: Voice Engine & Acoustics -->
+      <div class="s-section">
+        <div class="s-kicker">语音引擎</div>
+        <div class="s-card">
+          <div id="providerTabs" class="provider-tabs" role="radiogroup" aria-label="选择语音引擎">
+            <button type="button" class="provider-tab" data-provider="gemini">Gemini</button>
+            <button type="button" class="provider-tab" data-provider="openai_compat">OpenAI</button>
+            <button type="button" class="provider-tab" data-provider="elevenlabs">11Labs</button>
+            <button type="button" class="provider-tab" data-provider="bailian">百炼</button>
+            <button type="button" class="provider-tab" data-provider="local">本机</button>
+          </div>
+
+          <!-- Google Gemini TTS -->
+          <div id="geminiSection" class="engine-section" hidden>
+            <div class="s-note">
+              <div class="s-note-text">朗读文字将发送至所选服务，可能产生费用。</div>
+              <div id="geminiBenefits" hidden>
+                <div class="s-note-actions">
+                  <a id="geminiNoteLink" data-ext-link class="s-note-link" href="https://aistudio.google.com/apikey">获取 API 密钥 ↗</a>
+                  <a id="geminiCreditsLink" data-ext-link class="s-note-link" href="https://me.developers.google.com/benefits">Google AI Pro / Ultra 赠额 ↗</a>
+                </div>
+                <div class="s-note-text" id="geminiCreditHint">每月赠额可抵朗读费用。预付账户需先充值并保持正余额。</div>
+              </div>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="geminiModelSelect">声学模型</label>
+              <select id="geminiModelSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="geminiVoiceSelect">音色</label>
+              <select id="geminiVoiceSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="geminiStyleSelect">朗读风格</label>
+              <select id="geminiStyleSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <div class="s-label-row">
+                <label class="s-label" for="geminiApiKeyInput">API 密钥</label>
+                <span id="geminiKeyHint" class="s-status-pill"></span>
+              </div>
+              <div class="s-row">
+                <input id="geminiApiKeyInput" class="s-input" type="password" autocomplete="off" placeholder="密钥保存在本机配置文件中（兼容环境变量 GEMINI_API_KEY）" />
+                <button id="toggleGeminiKeyBtn" class="s-btn" type="button">显示</button>
+                <button id="clearGeminiKeyBtn" class="s-btn s-btn-danger" type="button">清除</button>
+              </div>
+            </div>
+            <details class="s-submore">
+              <summary>自定义模型 ID（可选）</summary>
+              <div class="s-submore-body">
+                <div class="s-group">
+                  <input id="geminiCustomModelInput" class="s-input" type="text" placeholder="留空使用上方预设模型" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- OpenAI Realtime 2.1 & Local OpenAI-Compatible -->
+          <div id="openaiSection" class="engine-section" hidden>
+            <div class="s-note">
+              <div class="s-note-text">要读的文字会发往这个地址，服务商可能收费。</div>
+              <a id="openaiCreditsLink" data-ext-link class="s-note-link" href="https://platform.openai.com/settings/organization/billing/" hidden>ChatGPT Pro / Business · API 赠额 ↗</a>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="openaiPresetSelect">服务与模型预设</label>
+              <select id="openaiPresetSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="openaiVoiceSelect">推荐音色</label>
+              <select id="openaiVoiceSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <div class="s-label-row">
+                <label class="s-label" for="openaiApiKeyInput">API 密钥</label>
+                <span id="openaiKeyHint" class="s-status-pill"></span>
+              </div>
+              <div class="s-row">
+                <input id="openaiApiKeyInput" class="s-input" type="password" autocomplete="off" placeholder="sk-...（本机 Kokoro / MLX 可留空）" />
+                <button id="toggleOpenaiKeyBtn" class="s-btn" type="button">显示</button>
+                <button id="clearOpenaiKeyBtn" class="s-btn s-btn-danger" type="button">清除</button>
+              </div>
+            </div>
+            <details class="s-submore" id="openaiAdvancedDetails">
+              <summary>自定义接口与模型（Base URL · 模型 ID · 音色 ID）</summary>
+              <div class="s-submore-body">
+                <div class="s-group">
+                  <label class="s-label" for="openaiBaseUrlInput">接口 Base URL</label>
+                  <input id="openaiBaseUrlInput" class="s-input" type="text" placeholder="https://api.openai.com/v1" />
+                </div>
+                <div class="s-row">
+                  <div class="s-group" style="flex:1;">
+                    <label class="s-label" for="openaiModelInput">模型 ID</label>
+                    <input id="openaiModelInput" class="s-input" type="text" placeholder="gpt-realtime-2.1-mini" />
+                  </div>
+                  <div class="s-group" style="flex:1;">
+                    <label class="s-label" for="openaiVoiceInput">自定义音色 ID</label>
+                    <input id="openaiVoiceInput" class="s-input" type="text" placeholder="marin / af_heart" />
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- ElevenLabs -->
+          <div id="elevenlabsSection" class="engine-section" hidden>
+            <div class="s-group">
+              <label class="s-label" for="elevenlabsModelSelect">声学模型</label>
+              <select id="elevenlabsModelSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="elevenlabsVoiceSelect">预置音色</label>
+              <select id="elevenlabsVoiceSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <div class="s-label-row">
+                <label class="s-label" for="elevenlabsApiKeyInput">API 密钥</label>
+                <span id="elevenlabsKeyHint" class="s-status-pill"></span>
+              </div>
+              <div class="s-row">
+                <input id="elevenlabsApiKeyInput" class="s-input" type="password" autocomplete="off" placeholder="sk_...（或环境变量 ELEVENLABS_API_KEY）" />
+                <button id="toggleElevenlabsKeyBtn" class="s-btn" type="button">显示</button>
+                <button id="clearElevenlabsKeyBtn" class="s-btn s-btn-danger" type="button">清除</button>
+              </div>
+            </div>
+            <details class="s-submore">
+              <summary>自定义 Voice ID（可选）</summary>
+              <div class="s-submore-body">
+                <div class="s-group">
+                  <input id="elevenlabsCustomVoiceInput" class="s-input" type="text" placeholder="留空使用上方预置音色" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Bailian (DashScope) -->
+          <div id="bailianSection" class="engine-section" hidden>
+            <div class="s-note">
+              <div class="s-note-text">朗读文字将发送至所选服务，可能产生费用。</div>
+              <div id="bailianBenefits" hidden>
+                <div class="s-note-actions">
+                  <a id="bailianNoteLink" data-ext-link class="s-note-link" href="https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key">获取北京地域密钥 ↗</a>
+                  <a id="bailianCreditsLink" data-ext-link class="s-note-link" href="https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota">查看免费额度 ↗</a>
+                </div>
+                <div class="s-note-text" id="bailianCreditHint" hidden>北京地域符合条件的新用户可试用 100 万 Token，有效期 90 天。请查看是否支持「用完即停」。</div>
+              </div>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="bailianModelSelect">声学模型</label>
+              <select id="bailianModelSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="bailianVoiceSelect">音色</label>
+              <select id="bailianVoiceSelect" class="s-select"></select>
+            </div>
+            <div class="s-group">
+              <div class="s-label-row">
+                <label class="s-label" for="bailianApiKeyInput">API 密钥</label>
+                <span id="bailianKeyHint" class="s-status-pill"></span>
+              </div>
+              <div class="s-row">
+                <input id="bailianApiKeyInput" class="s-input" type="password" autocomplete="off" placeholder="粘贴 DashScope / 百炼 API Key" />
+                <button id="toggleBailianKeyBtn" class="s-btn" type="button">显示</button>
+                <button id="clearBailianKeyBtn" class="s-btn s-btn-danger" type="button">清除</button>
+              </div>
+            </div>
+            <details class="s-submore">
+              <summary>自定义音色 · 方言提示 · 专属接口域名</summary>
+              <div class="s-submore-body">
+                <div class="s-group">
+                  <label class="s-label" for="bailianCustomVoiceInput">自定义音色 ID（可选）</label>
+                  <input id="bailianCustomVoiceInput" class="s-input" type="text" placeholder="留空使用上方音色" />
+                </div>
+                <div class="s-group">
+                  <label class="s-label" for="bailianLangSelect">语言 / 方言提示</label>
+                  <select id="bailianLangSelect" class="s-select"></select>
+                </div>
+                <div class="s-group">
+                  <label class="s-label" for="bailianBaseUrlInput">接口域名（专属业务空间请改控制台域名）</label>
+                  <input id="bailianBaseUrlInput" class="s-input" type="text" placeholder="https://dashscope.aliyuncs.com" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Local Keyless -->
+          <div id="localSection" class="engine-section">
+            <div class="s-note">
+              <div class="s-note-text">使用本机声音，无需密钥。默认按中英文正文自动匹配音色。</div>
+            </div>
+            <div class="s-group">
+              <label class="s-label" for="localVoiceSelect">系统音色</label>
+              <select id="localVoiceSelect" class="s-select"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 2: Listening & Interaction Preferences -->
+      <div class="s-section">
+        <div class="s-kicker">聆听与界面</div>
+        <div class="s-card">
+          <div class="s-group">
+            <label class="s-label" for="uiLanguageSelect">界面语言</label>
+            <select id="uiLanguageSelect" class="s-select">
+              <option value="auto">跟随系统（自动）</option>
+              <option value="zh">简体中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="s-group">
+            <label class="s-label" for="stepControlModeSelect">切键 ‹ / › 与 AirPods 手势</label>
+            <select id="stepControlModeSelect" class="s-select">
+              <option value="reply">切换上一条 / 下一条回复（推荐）</option>
+              <option value="seek">后退 / 快进 15 秒</option>
+            </select>
+          </div>
+          <div class="s-group">
+            <div class="s-label-row">
+              <label class="s-label" for="uiSoundVolume">交互音效</label>
+              <span id="uiSoundPercent" class="vol-val">50%</span>
+            </div>
+            <input id="uiSoundVolume" class="scrubber" type="range" min="0" max="100" step="1" value="50" aria-label="交互音效音量" />
+          </div>
+          <div class="s-switch-list">
+            <label class="s-switch-row">
+              <span class="s-switch-copy">
+                <span class="s-switch-title">新回复自动跟播</span>
+                <span class="s-switch-desc">收到新回复时，自动加入播放队列</span>
+              </span>
+              <input id="autoReadFollowCheck" class="s-switch" type="checkbox" />
+            </label>
+            <label class="s-switch-row">
+              <span class="s-switch-copy">
+                <span class="s-switch-title">播完自动顺读下一条</span>
+                <span class="s-switch-desc">手动播放时，读完一条接着读下一条</span>
+              </span>
+              <input id="reportAutoAdvanceCheck" class="s-switch" type="checkbox" />
+            </label>
+            <label class="s-switch-row">
+              <span class="s-switch-copy">
+                <span class="s-switch-title">赏景字幕</span>
+                <span class="s-switch-desc">在画面下方显示正在读的那句话</span>
+              </span>
+              <input id="scenicSubtitlesCheck" class="s-switch" type="checkbox" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 3: Cache, Directories & About -->
+      <div class="s-section">
+        <div class="s-kicker">缓存、目录与关于</div>
+        <div class="s-card">
+          <div class="cache-block">
+            <div class="cache-top">
+              <span class="s-label">本地音频缓存</span>
+              <span id="cacheSummary" class="cache-num">0 段 · 0 MB</span>
+            </div>
+            <select id="cacheCapSelect" class="s-select" aria-label="缓存上限">
+              <option value="0">不限容量</option>
+              <option value="500">上限 500 MB</option>
+              <option value="1024">上限 1 GB</option>
+            </select>
+            <div class="s-row">
+              <button id="prune30Btn" class="s-btn" type="button" style="flex:1;">清 30 天前</button>
+              <button id="prune7Btn" class="s-btn" type="button" style="flex:1;">清 7 天前</button>
+              <button id="clearAllCacheBtn" class="s-btn s-btn-danger" type="button">清空</button>
+            </div>
+          </div>
+
+          <details class="s-submore" id="localDirsDetails">
+            <summary>本地目录（画夹 · 轻音乐 · 笔记镜像 · 音频导出）</summary>
+            <div class="s-submore-body">
+              <div class="s-group">
+                <label class="s-label" for="customArtDirInput">自定义本地画夹目录</label>
+                <input id="customArtDirInput" class="s-input" type="text" placeholder="例如 ~/Pictures/StudyWallpapers" />
+                <div id="customArtDirHint" class="s-hint">图片放在文件夹第一层。留空时只显示内置的 19 幅画。</div>
+              </div>
+              <div class="s-group">
+                <label class="s-label" for="musicDirInput">本地轻音乐文件夹</label>
+                <input id="musicDirInput" class="s-input" type="text" placeholder="例如 ~/Music/Study（MP3 / M4A / FLAC）" />
+                <div id="musicDirHint" class="s-hint"></div>
+              </div>
+              <div class="s-group">
+                <label class="s-label" for="notesMirrorDirInput">笔记 Markdown 镜像目录</label>
+                <input id="notesMirrorDirInput" class="s-input" type="text" placeholder="例如 ~/Documents/SolisNotes（同步至 Obsidian）" />
+              </div>
+              <div class="s-group">
+                <label class="s-label" for="exportDirInput">整段音频导出目录</label>
+                <input id="exportDirInput" class="s-input" type="text" placeholder="默认 ~/Downloads/SolisReaderExports" />
+              </div>
+            </div>
+          </details>
+
+          <details class="s-submore" id="advancedSettings">
+            <summary>朗读选项 · 素材署名</summary>
+            <div class="s-submore-body">
+              <div class="s-switch-list compact">
+                <label class="s-switch-row">
+                  <span class="s-switch-copy">
+                    <span class="s-switch-title">简化公式和 Markdown</span>
+                    <span class="s-switch-desc">朗读时简化公式、标记和链接</span>
+                  </span>
+                  <input id="cleanMdCheck" class="s-switch" type="checkbox" />
+                </label>
+                <label class="s-switch-row">
+                  <span class="s-switch-copy">
+                    <span class="s-switch-title">朗读时跳过代码块</span>
+                  </span>
+                  <input id="skipCodeCheck" class="s-switch" type="checkbox" />
+                </label>
+              </div>
+              <div class="scene-credit">
+                <div>雨夜窗边 · <a data-ext-link href="https://freesound.org/people/alex36917/sounds/524605/">rain ambience — alex36917</a> · <a data-ext-link href="https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md">Porrumentzio / Blanket</a> · 循环剪辑 · <a data-ext-link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+                <div>七千年后 · <a data-ext-link href="https://matthewcwright.com/iwt10">Waiting and Waiting</a> / 灯下书房 · <a data-ext-link href="https://matthewcwright.com/5ojgy">Soft Stillness</a> / 廊灯吉他 · <a data-ext-link href="https://matthewcwright.com/2uogn">Porch Light</a> — <a data-ext-link href="https://www.matthewcwright.com">Matthew C. Wright</a> · 循环剪辑 · <a data-ext-link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+                <div>黑胶夜话 · <a data-ext-link href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900045">Deep Relaxation</a> — Kevin MacLeod (incompetech.com) · 循环剪辑 · <a data-ext-link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+                <div>雪夜慢车（Kinoton / simgo）与深夜篝火（AugustSandberg / apintofmild）· <a data-ext-link href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></div>
+                <div>代码、动效和程序合成音效采用 MIT 许可。画作、故事和标识由刘洪政创作，许可见 docs/ASSETS_LICENSE.md。白龙娘与姬美奈的原设作者是 <a data-ext-link href="https://www.pixiv.net/artworks/148186519">ZipZipPipe</a>，须署名，限非商业使用。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Always-visible Frosted Sticky Action Bar -->
+    <div class="settings-footer">
+      <button id="saveBtn" class="s-btn s-btn-solid" type="button" style="flex:1;">保存设置</button>
+      <button id="testBtn" class="s-btn" type="button">独立试听</button>
+    </div>
+  </section>
+
+  <!-- Story pages -->
+  <div id="storyBackdrop" class="sheet-backdrop" hidden></div>
+  <div id="storySheet" class="story-sheet" hidden role="dialog" aria-label="伴读短篇">
+    <div class="story-utility">
+      <span id="storySpreadStatus" class="story-spread-status"></span>
+      <div class="story-utility-actions">
+        <button id="storyRestart" class="story-util-btn" type="button" hidden>从头朗读</button>
+        <button id="storySpeakBtn" class="story-util-btn primary" type="button">朗读这篇故事 ▶</button>
+        <button id="storyCloseBtn" class="story-util-btn icon" type="button" title="关闭 (Esc)">
+          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="storyBookViewport" class="story-book-viewport">
+      <div id="storySpread" class="story-spread"></div>
+    </div>
+    <div id="storyPager" class="story-pager">
+      <button id="storyPrevPageBtn" class="story-page-btn" type="button" title="上一页 (←)">‹ 上一页</button>
+      <span id="storyPageIndicator" class="story-page-indicator">I / II</span>
+      <button id="storyNextPageBtn" class="story-page-btn" type="button" title="下一页 (→)">下一页 ›</button>
+    </div>
+  </div>
+
+  <!-- Selection tools and editor -->
+  <div id="selectionPopover" class="sel-popover" hidden role="dialog" aria-label="划词批注">
+    <div id="selTools" class="sel-tools">
+      <button type="button" data-tool="high"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l2.5-5.5L16 2l6 6-9.5 9.5L7 20l-3-3Z M6.5 11.5l6 6M8 16l-3 3"/><path d="M2 22h17" stroke="#e4aa36" stroke-width="3"/></svg><span>高亮</span></button>
+      <button type="button" data-tool="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M8 16l1-4L18.5 2.5a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2L12 15zM17 4l3 3"/></svg><span>批注</span></button>
+      <button type="button" data-tool="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17C5 10 10 1 12 3S5 20 4 18s11-9 12-7-6 9-4 9c2 0 6-7 7-6s-2 6 3 3"/></svg><span>画图</span></button>
+      <button type="button" data-tool="revise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h17M3 10h12M3 15h6M3 20h4M12 21l1-4 6.5-6.5 3 3L16 20l-4 1z"/></svg><span>改稿</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div id="selEditor" hidden>
+      <div class="sel-heading">
+        <button id="selBackBtn" type="button" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H4M11 5l-7 7 7 7"/></svg></button>
+        <strong id="selHeading"></strong>
+        <button id="selCancelBtn" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+      </div>
+      <div id="selQuotePreview" class="sel-quote" hidden></div>
+      <div id="selPaper" hidden></div>
+      <div id="selIntentRow" class="sel-intent-row" role="group" aria-label="修改意图" hidden>
+          <button type="button" class="intent-chip" data-intent="rewrite">改写</button>
+          <button type="button" class="intent-chip" data-intent="cut">删减</button>
+          <button type="button" class="intent-chip" data-intent="expand">展开</button>
+          <button type="button" class="intent-chip" data-intent="verify">核实</button>
+          <button type="button" class="intent-chip" data-intent="keep">保留</button>
+      </div>
+      <textarea id="selCommentInput" class="sel-input" rows="2" aria-label="批注"></textarea>
+      <div class="sel-extras">
+        <button id="selSketchBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17C5 10 10 1 12 3S5 20 4 18s11-9 12-7-6 9-4 9c2 0 6-7 7-6s-2 6 3 3"/></svg><span id="selInkLabel">加手绘</span></button>
+        <button id="selMoreBtn" type="button" aria-controls="selIntentRow" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h17M3 10h12M3 15h6M3 20h4M12 21l1-4 6.5-6.5 3 3L16 20l-4 1z"/></svg><span id="selMoreLabel">改稿</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="sel-actions">
+        <label><input type="checkbox" id="selAttach"><span id="selAttachLabel"></span></label>
+        <button id="selSaveBtn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reading Notes & Cache Audio Export Drawer -->
+  <div id="notesBackdrop" class="sheet-backdrop" hidden></div>
+  <div id="notesSheet" class="notes-sheet" hidden role="dialog" aria-label="阅读笔记与音频导出">
+    <div class="notes-head">
+      <div class="notes-head-left">
+        <span class="sheet-title">阅读笔记</span>
+        <span id="notesSheetCount" class="sheet-status">0 条</span>
+      </div>
+      <div class="notes-head-right">
+        <div class="notes-scope-tabs" role="group" aria-label="笔记范围">
+          <button id="notesScopeDraftBtn" class="notes-scope-btn is-on" type="button">本稿</button>
+          <button id="notesScopeConvBtn" class="notes-scope-btn" type="button">本对话</button>
+          <button id="notesScopeAllBtn" class="notes-scope-btn" type="button">全部</button>
+        </div>
+        <button id="notesCloseBtn" class="icon-btn" style="width:24px;height:24px;" type="button" title="关闭">
+          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="notes-toolbar">
+      <input id="notesSearchInput" class="conv-search-input" type="search" placeholder="搜索摘录、批注或对话标题…" autocomplete="off" />
+      <div class="notes-tool-btns">
+        <button id="notesAddQuickBtn" class="notes-action-pill" type="button" title="摘取当前朗读句（快捷键 M）">＋标当前句</button>
+        <button id="notesExportBtn" class="notes-action-pill" type="button" title="导出当前回复的音频">导出音频</button>
+        <button id="notesSendAllBtn" class="notes-action-pill primary" type="button" title="把笔记添加到对话草稿">添加到对话</button>
+      </div>
+    </div>
+
+    <div id="exportConfirmBox" class="export-confirm" hidden>
+      <div id="exportConfirmText" class="export-confirm-txt"></div>
+      <div class="export-confirm-btns">
+        <button id="exportPartialBtn" class="notes-action-pill" type="button">仅导出已缓存</button>
+        <button id="exportSynthBtn" class="notes-action-pill primary" type="button">补齐缺段并导出</button>
+        <button id="exportCancelBtn" class="notes-action-pill" type="button">取消</button>
+      </div>
+    </div>
+
+    <div id="notesList" class="notes-list"></div>
+  </div>
+
+  <div id="toast" role="status" class="toast" hidden>
+    <span id="toastText"></span>
+    <button id="toastActionBtn" class="toast-action" type="button" hidden></button>
+    <button id="toastClose" class="toast-close" type="button" title="关闭">
+      <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Narration, preview and music -->
+<dialog id="voiceWelcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeInfo">
+    <div class="intro-grid">
+      <div class="intro-art">
+        <img alt="" id="welcomeArt">
+        <span>__EMBLEM__ Solis Reader</span>
+      </div>
+      <div class="intro-body">
+        <div class="intro-heading">
+          <h2 id="welcomeTitle" tabindex="-1"></h2>
+          <button type="button" id="welcomeLang"></button>
+        </div>
+        <div class="intro-caption"><p id="welcomeInfo"></p>
+          <p id="welcomeStatus" role="status" hidden></p></div>
+        <div id="welcomeVoices"></div>
+        <button type="button" id="welcomeRead"></button>
+        <div class="intro-foot">
+          <button type="button" id="welcomeMore"></button><i></i>
+          <button type="button" id="welcomeScene"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="sessionCurtain" class="session-curtain" aria-labelledby="sessionTitle">
+    <svg class="session-rest" viewBox="0 0 64 32" aria-hidden="true">
+      <path d="M4 26q14-4 28 2 14-6 28-2M9 22q12-2 23 4 11-6 23-4M35 4a8 8 0 1 0 7 11 8 8 0 0 1-7-11Z"/>
+    </svg>
+    <p id="sessionTitle" role="status"></p>
+    <button id="sessionReturn" type="button"></button>
+  </dialog>
+  <audio id="audioEl" preload="auto" style="display:none;"></audio>
+  <audio id="previewAudioEl" preload="auto" style="display:none;"></audio>
+  <audio id="musicAudioEl" preload="auto" style="display:none;"></audio>
+
+/*__EMBEDDED_AUDIO__*/
+
+  <script type="module">
+/*__EXT_APPS_SDK__*/
+/*__APP_SCRIPTS__*/
+  </script>
+</body>
+</html>

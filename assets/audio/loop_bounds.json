@@ -1,0 +1,26 @@
+{
+  "vinyl": {
+    "loopStart": 0.1,
+    "loopEnd": 53.03
+  },
+  "train": {
+    "loopStart": 0.1,
+    "loopEnd": 42.75
+  },
+  "fireplace": {
+    "loopStart": 0.1,
+    "loopEnd": 39.0
+  },
+  "gemini": {
+    "loopStart": 0.1,
+    "loopEnd": 87.8
+  },
+  "study": {
+    "loopStart": 0.1,
+    "loopEnd": 110.1
+  },
+  "pad": {
+    "loopStart": 0.1,
+    "loopEnd": 111.5
+  }
+}

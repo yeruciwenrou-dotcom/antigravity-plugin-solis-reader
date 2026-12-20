@@ -1,0 +1,34 @@
+name: Desktop checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -X utf8 -B tools/build_app.py
+      - run: python -X utf8 -B tools/verify_release.py
+      - run: python -X utf8 -B tools/check_desktop.py
+      - run: node --test tests/*.test.js
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          SDL_AUDIODRIVER=dummy python -B tools/check_desktop.py --speech en,zh --silent-player
+      - if: runner.os == 'Windows'
+        run: python -X utf8 -B tools/check_desktop.py --speech en

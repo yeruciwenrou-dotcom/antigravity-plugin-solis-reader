@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="26" viewBox="0 0 120 26" role="img" aria-label="代码开源 · MIT">
+<title>代码开源 · MIT</title>
+<defs><linearGradient id="bg" x2="0.6" y2="1"><stop stop-color="#fff6e6"/><stop offset="1" stop-color="#faebd4"/></linearGradient></defs>
+<rect x=".5" y=".5" width="119" height="25" rx="8.5" fill="url(#bg)" stroke="#ecd4b0"/>
+<g transform="translate(9 5)" stroke="#a26121" stroke-width="1.45" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 4.2 1 8l3.5 3.8M11.5 4.2 15 8l-3.5 3.8M9.3 2.7 6.7 13.3"/></g>
+<text x="70.0" y="17.15" text-anchor="middle" fill="#704316" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="12">代码开源 · MIT</text></svg>

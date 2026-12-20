@@ -1,0 +1,36 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "solis-reader",
+  "displayName": "Solis Reader",
+  "version": "0.1.1",
+  "description": "Have long Antigravity replies read aloud. Mark a sentence as you listen, add notes or sketches, then bring your edits back to the same chat as a draft.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Solis Reader and read the latest reply aloud",
+    "Show me where to turn on Auto-read new replies in Solis Reader",
+    "Open Solis Reader without narration so I can choose a soundscape"
+  ],
+  "author": {
+    "name": "HongZheng Liu",
+    "url": "https://github.com/yeruciwenrou-dotcom"
+  },
+  "homepage": "https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader#readme",
+  "repository": "https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader",
+  "license": "MIT AND LicenseRef-Solis-Reader-Assets",
+  "keywords": [
+    "read aloud",
+    "text-to-speech",
+    "tts",
+    "listen",
+    "auto-read",
+    "chat",
+    "annotations",
+    "notes",
+    "soundscapes",
+    "gemini-tts",
+    "朗读",
+    "跟播",
+    "批注",
+    "声景"
+  ]
+}

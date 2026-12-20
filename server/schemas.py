@@ -1,0 +1,660 @@
+"""MCP tool schema definitions for Solis Reader."""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def build_tools(*, display_name: str, app_uri: str, tool_suffix: str = "") -> list[dict[str, Any]]:
+    """Build the full list of model-visible and app-only MCP tool schemas."""
+    return [
+        {
+            "name": f"open_voice_reader{tool_suffix}",
+            "title": display_name,
+            "description": (
+                f"Open the {display_name} panel (side pane or full-page study view) "
+                "to read replies or custom text aloud with multi-engine TTS and ambient soundscapes."
+            ),
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "description": "Optional custom text or document content to prepare or read aloud.",
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Optional display title when passing custom text or a local document.",
+                    },
+                    "autoPlay": {
+                        "type": "boolean",
+                        "description": "Read supplied text, or the latest reply if the host confirms the same conversation on launch. Otherwise choose the reply in the panel.",
+                    },
+                    "openSettings": {
+                        "type": "boolean",
+                        "description": "If true, open the Settings overlay directly (e.g., to help the user paste an API key locally without putting secrets in chat).",
+                    },
+                    "highlightProvider": {
+                        "type": "string",
+                        "enum": ["gemini", "openai_compat", "elevenlabs", "bailian", "local"],
+                        "description": "Optional TTS provider tab to pre-select when openSettings is true.",
+                    },
+                },
+                "required": [],
+            },
+            "_meta": {
+                "ui": {"resourceUri": app_uri},
+                "com.google.antigravity/ui": {
+                    "entrypoints": [
+                        {"type": "aux_pane", "title": display_name, "hideFloatingComposer": True},
+                        {"type": "global", "title": display_name},
+                    ]
+                },
+            },
+        },
+        {
+            "name": f"configure_voice_reader{tool_suffix}",
+            "title": f"Configure {display_name} Voice & Setup",
+            "description": (
+                "Inspect non-secret TTS setup status (e.g., whether GEMINI_API_KEY is already available in environment), "
+                "apply non-secret preferences (provider/model/voice/style/rate) with user consent, "
+                "or run a live voice connectivity test. NEVER accepts raw API keys, custom baseUrl endpoints, "
+                "or Auto-read/listenMode changes via model calls — direct the user to change keys, custom URLs, "
+                "or Auto-read locally via open_voice_reader(openSettings=true)."
+            ),
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "enum": ["status", "apply", "test_voice"],
+                        "description": "'status' inspects non-secret readiness; 'apply' saves non-secret preferences; 'test_voice' tests synthesis without exposing secrets.",
+                    },
+                    "provider": {
+                        "type": "string",
+                        "enum": ["gemini", "openai_compat", "elevenlabs", "bailian", "local"],
+                    },
+                    "model": {"type": "string"},
+                    "voice": {"type": "string"},
+                    "style": {"type": "string", "enum": ["", "warm_night", "crisp_study", "podcast"]},
+                    "openaiPreset": {"type": "string"},
+                    "rate": {"type": "number"},
+                },
+                "required": [],
+            },
+        },
+        {
+            "name": f"voice_reader_manage_cache{tool_suffix}",
+            "title": f"Manage {display_name} Cache",
+            "description": (
+                "Inspect or prune locally cached TTS audio files. Supports action='status', "
+                "'prune_days' (with olderThanDays), or 'clear_all'."
+            ),
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "enum": ["status", "prune_days", "clear_all"],
+                        "description": "Cache maintenance action: 'status', 'prune_days', or 'clear_all'.",
+                    },
+                    "olderThanDays": {
+                        "type": "integer",
+                        "description": "Minimum file age in days when action is 'prune_days'.",
+                    },
+                },
+                "required": [],
+            },
+        },
+        # App-only tools (hidden from model)
+        {
+            "name": "vr_get_state",
+            "title": "Get Reader State",
+            "description": "Fetch config, paginated conversations, paginated replies, and cache stats.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "convOffset": {"type": "integer"},
+                    "convLimit": {"type": "integer"},
+                    "convQuery": {"type": "string"},
+                    "msgOffset": {"type": "integer"},
+                    "msgLimit": {"type": "integer"},
+                    "selectedMessageId": {"type": "string"},
+                    "knownRevision": {"type": "string"},
+                    "includeCatalogs": {"type": "boolean"},
+                    "instanceId": {"type": "string"},
+                    "localVoiceActive": {"type": "boolean"},
+                    "localAmbientActive": {"type": "boolean"},
+                    "uiVisible": {"type": "boolean"},
+                    "trackPresence": {"type": "boolean"},
+                    "localConversationTitle": {"type": "string"},
+                    "localScene": {"type": "string"},
+                    "localLayerScene": {"type": "string"},
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_list_conversations",
+            "title": "Search / Paginate Conversations",
+            "description": "Search or paginate across all discovered local conversations.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "offset": {"type": "integer"},
+                    "limit": {"type": "integer"},
+                    "query": {"type": "string"},
+                    "pinnedId": {"type": "string"},
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_load_messages",
+            "title": "Paginate Replies",
+            "description": "Load a page of replies from a conversation without any 40-reply cap.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "offset": {"type": "integer"},
+                    "limit": {"type": "integer"},
+                },
+                "required": ["conversationId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_get_message",
+            "title": "Fetch Full Message Text",
+            "description": "Fetch full cleaned text for a specific reply on demand.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "messageId": {"type": "string"},
+                },
+                "required": ["conversationId", "messageId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_prepare_text",
+            "title": "Prepare Text Chunks",
+            "description": "Clean Markdown/LaTeX and split text into natural speech chunks.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "cleanMarkdown": {"type": "boolean"},
+                    "skipCodeBlocks": {"type": "boolean"},
+                },
+                "required": ["text"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_synthesize_chunk",
+            "title": "Synthesize One Chunk",
+            "description": "Synthesize a text chunk via the configured TTS provider or cache.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "provider": {"type": "string"},
+                    "model": {"type": "string"},
+                    "voice": {"type": "string"},
+                    "customVoice": {"type": "string"},
+                    "languageHint": {"type": "string"},
+                    "rate": {"type": "number"},
+                },
+                "required": ["text"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_save_settings",
+            "title": "Save Settings",
+            "description": "Persist Solis Reader configuration securely (mode 0600).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "provider": {"type": "string"},
+                    "geminiApiKey": {"type": "string"},
+                    "clearGeminiApiKey": {"type": "boolean"},
+                    "geminiBaseUrl": {"type": "string"},
+                    "geminiModel": {"type": "string"},
+                    "geminiCustomModel": {"type": "string"},
+                    "geminiVoice": {"type": "string"},
+                    "geminiCustomVoice": {"type": "string"},
+                    "geminiStyle": {"type": "string"},
+                    "elevenlabsApiKey": {"type": "string"},
+                    "clearElevenlabsApiKey": {"type": "boolean"},
+                    "elevenlabsBaseUrl": {"type": "string"},
+                    "elevenlabsModel": {"type": "string"},
+                    "elevenlabsVoice": {"type": "string"},
+                    "elevenlabsCustomVoice": {"type": "string"},
+                    "bailianApiKey": {"type": "string"},
+                    "clearBailianApiKey": {"type": "boolean"},
+                    "bailianBaseUrl": {"type": "string"},
+                    "bailianModel": {"type": "string"},
+                    "bailianVoice": {"type": "string"},
+                    "bailianCustomVoice": {"type": "string"},
+                    "bailianLanguageHint": {"type": "string"},
+                    "openaiApiKey": {"type": "string"},
+                    "clearOpenaiApiKey": {"type": "boolean"},
+                    "openaiBaseUrl": {"type": "string"},
+                    "openaiModel": {"type": "string"},
+                    "openaiVoice": {"type": "string"},
+                    "openaiFormat": {"type": "string"},
+                    "openaiPreset": {"type": "string"},
+                    "localVoice": {"type": "string"},
+                    "rate": {"type": "number"},
+                    "autoRead": {"type": "boolean"},
+                    "listenMode": {"type": "string"},
+                    "reportAutoAdvance": {"type": "boolean"},
+                    "cleanMarkdown": {"type": "boolean"},
+                    "skipCodeBlocks": {"type": "boolean"},
+                    "maxCacheMb": {"type": "integer"},
+                    "scene": {"type": "string"},
+                    "artwork": {"type": "string"},
+                    "snowAmount": {"type": "number"},
+                    "wideDiptych": {"type": "boolean"},
+                    "wideCustomDiptych": {"type": "boolean"},
+                    "diptychLeft": {"type": "string"},
+                    "diptychRight": {"type": "string"},
+                    "studyGeminiVariant": {"type": "string"},
+                    "customArtDir": {"type": "string"},
+                    "customArtFile": {"type": "string"},
+                    "sceneVolume": {"type": "integer"},
+                    "layerScene": {"type": "string"},
+                    "layerVolume": {"type": "integer"},
+                    "uiSoundVolume": {"type": "integer"},
+                    "companionActive": {"type": "boolean"},
+                    "scenicMuted": {"type": "boolean"},
+                    "musicDir": {"type": "string"},
+                    "musicVolume": {"type": "integer"},
+                    "notesMirrorDir": {"type": "string"},
+                    "exportDir": {"type": "string"},
+                    "activeSpace": {"type": "string"},
+                    "visualMode": {"type": "string"},
+                    "readBackdrop": {"type": "string"},
+                    "sceneMotion": {"type": "boolean"},
+                    "scenicSubtitles": {"type": "boolean"},
+                    "stepControlMode": {"type": "string"},
+                    "crossWindowAmbient": {"type": "boolean"},
+                    "stickyPanelAcrossConvs": {"type": "boolean"},
+                    "theme": {"type": "string"},
+                    "language": {"type": "string", "enum": ["auto", "zh", "en"]},
+                    "voiceGuideDismissed": {"type": "boolean"},
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_list_local_music",
+            "title": "List Local Focus Music Tracks",
+            "description": "Scan user-configured local audio directory safely.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"musicDir": {"type": "string"}},
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_load_local_track",
+            "title": "Load Local Focus Music Track",
+            "description": "Stream a validated audio file from the configured local music directory.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"filename": {"type": "string"}},
+                "required": ["filename"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_list_local_art",
+            "title": "List Local Custom Gallery Artworks",
+            "description": "Scan user-configured local custom image directory safely.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"customArtDir": {"type": "string"}},
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_load_local_art",
+            "title": "Load Local Custom Gallery Artwork",
+            "description": "Load a validated image (or compact thumbnail / custom ambient audio loop) from the configured local custom artwork directory.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "filename": {"type": "string"},
+                    "thumb": {"type": "boolean"},
+                    "part": {"type": "integer", "minimum": 0, "maximum": 42},
+                    "revision": {"type": "string"},
+                },
+                "required": ["filename"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_load_local_art_audio",
+            "title": "Load Local Custom Gallery Ambient Audio",
+            "description": "Load a validated custom ambient loop audio file from inside the configured local custom artwork directory.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"filename": {"type": "string"}},
+                "required": ["filename"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_get_scene_art",
+            "title": "Lazy-Load Study Scene Illustration",
+            "description": "Fetch compressed study artwork on demand without bloating initial app HTML.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"scene": {"type": "string"}},
+                "required": ["scene"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_get_scene_audio",
+            "title": "Load Scene Audio or Voice Sample",
+            "description": "Fetch a bundled ambient track or a prerecorded speech sample on demand.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"scene": {"type": "string"}},
+                "required": ["scene"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_test_connection",
+            "title": "Test Provider Connection",
+            "description": "Synthesize a short sample via the chosen provider without overwriting playback.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "provider": {"type": "string"},
+                    "model": {"type": "string"},
+                    "customModel": {"type": "string"},
+                    "voice": {"type": "string"},
+                    "customVoice": {"type": "string"},
+                    "style": {"type": "string"},
+                    "languageHint": {"type": "string"},
+                    "baseUrl": {"type": "string"},
+                    "apiKey": {"type": "string"},
+                    "rate": {"type": "number"},
+                    "uiLanguage": {"type": "string"},
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_pause_background",
+            "title": "Pause/Resume Background Auto-Read",
+            "description": "Toggle pause/resume on detached background auto-read process.",
+            "inputSchema": {"type": "object", "properties": {}, "required": []},
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_stop_background",
+            "title": "Stop Background Auto-Read",
+            "description": "Stop detached background auto-read process.",
+            "inputSchema": {"type": "object", "properties": {}, "required": []},
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_clear_cache",
+            "title": "Clear Audio Cache",
+            "description": "Remove all or aged cached synthesized audio files.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"olderThanDays": {"type": "integer"}},
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_audio_focus",
+            "title": "Global Single-Owner Audio Focus Coordinator",
+            "description": "Coordinate single-owner voice & ambient soundscape playback across multiple windows/tabs.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "enum": [
+                            "status",
+                            "claim_voice",
+                            "release_voice",
+                            "pause_voice",
+                            "claim_ambient",
+                            "release_ambient",
+                            "mute_ambient",
+                            "release_all",
+                            "set_panel_open",
+                            "media_next",
+                            "media_prev",
+                            "media_toggle",
+                        ],
+                    },
+                    "instanceId": {"type": "string"},
+                    "conversationId": {"type": "string"},
+                    "conversationTitle": {"type": "string"},
+                    "scene": {"type": "string"},
+                    "layerScene": {"type": "string"},
+                    "ifUnclaimedOnly": {"type": "boolean"},
+                    "panelOpen": {"type": "boolean"},
+                    "expectedStopSeq": {"type": "integer", "minimum": 0},
+                },
+                "required": ["action"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": f"get_reading_notes{tool_suffix}",
+            "title": f"Get {display_name} Notes",
+            "description": (
+                "Retrieve audio-anchored highlights, PDF-style inline revision annotations, and editorial comments "
+                "saved by the user in Solis Reader. Use status='open' and sortOrder='document' "
+                "when revising an article according to the user's inline annotations. The current chat is the default. "
+                "Only use scope='all' for an explicit request across chats. Continue with offset=nextOffset if hasMore."
+            ),
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "scope": {"type": "string", "enum": ["current", "all"]},
+                    "offset": {"type": "integer", "minimum": 0},
+                    "conversationId": {
+                        "type": "string",
+                        "description": "Defaults to the current chat. Specify a chat ID when the host provides no context.",
+                    },
+                    "messageId": {
+                        "type": "string",
+                        "description": "Optional reply/draft message ID filter to fetch annotations for one specific draft.",
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["", "open", "resolved"],
+                        "description": "Filter by annotation status ('open' for pending revisions, 'resolved' for done).",
+                    },
+                    "sortOrder": {
+                        "type": "string",
+                        "enum": ["newest", "document"],
+                        "description": "'document' sorts top-to-bottom by paragraph & character offset for article revision.",
+                    },
+                    "query": {
+                        "type": "string",
+                        "description": "Optional keyword filter across quotes, comments, intent labels, and titles.",
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "description": "Maximum number of notes to return (default 20, max 100).",
+                    },
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["model", "app"]}},
+        },
+        {
+            "name": "vr_save_bookmark",
+            "title": "Save Playback Resume Bookmark",
+            "description": "Persist per-reply second-level playback position atomically.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "messageId": {"type": "string"},
+                    "chunkIndex": {"type": "integer"},
+                    "chunkOffsetSec": {"type": "number"},
+                    "globalElapsedSec": {"type": "number"},
+                    "totalDurationSec": {"type": "number"},
+                    "chunkHash": {"type": "string"},
+                    "finished": {"type": "boolean"},
+                },
+                "required": ["conversationId", "messageId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_clear_bookmark",
+            "title": "Clear Playback Bookmark",
+            "description": "Clear saved resume position for a reply.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "messageId": {"type": "string"},
+                },
+                "required": ["conversationId", "messageId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_list_notes",
+            "title": "List Reading Notes",
+            "description": "List or search saved audio-anchored reading notes.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "messageId": {"type": "string"},
+                    "status": {"type": "string"},
+                    "sortOrder": {"type": "string"},
+                    "query": {"type": "string"},
+                    "offset": {"type": "integer", "minimum": 0},
+                    "limit": {"type": "integer"},
+                },
+                "required": [],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_add_note",
+            "title": "Add Audio-Anchored Reading Note",
+            "description": "Save a highlight or annotation anchored to a speech chunk and sync Markdown mirror.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "conversationTitle": {"type": "string"},
+                    "messageId": {"type": "string"},
+                    "messageIndex": {"type": "integer"},
+                    "quote": {"type": "string"},
+                    "rawExcerpt": {"type": "string"},
+                    "sketchPng": {"type": "string", "maxLength": 524288},
+                    "prevContext": {"type": "string"},
+                    "includePrev": {"type": "boolean"},
+                    "comment": {"type": "string"},
+                    "intent": {"type": "string"},
+                    "status": {"type": "string"},
+                    "tags": {"type": "array", "items": {"type": "string"}},
+                    "chunkIndex": {"type": "integer"},
+                    "chunkText": {"type": "string"},
+                    "chunkHash": {"type": "string"},
+                    "offsetSec": {"type": "number"},
+                    "charStart": {"type": "integer"},
+                    "charEnd": {"type": "integer"},
+                    "ratio": {"type": "number"},
+                },
+                "required": ["messageId", "quote"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_update_note",
+            "title": "Update Reading Note",
+            "description": "Update comment, includePrev flag, or tags on an existing reading note.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "noteId": {"type": "string"},
+                    "comment": {"type": "string"},
+                    "includePrev": {"type": "boolean"},
+                    "intent": {"type": "string"},
+                    "status": {"type": "string"},
+                    "tags": {"type": "array", "items": {"type": "string"}},
+                    "sketchPng": {"type": "string", "maxLength": 524288},
+                },
+                "required": ["conversationId", "noteId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_read_note_sketch",
+            "title": "View a Saved Sketch",
+            "description": "Read the drawing saved with a specific note for local preview.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {"conversationId": {"type": "string"}, "noteId": {"type": "string"}},
+                "required": ["conversationId", "noteId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_delete_note",
+            "title": "Delete Reading Note",
+            "description": "Delete a saved reading note and refresh Markdown mirror.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {"type": "string"},
+                    "noteId": {"type": "string"},
+                },
+                "required": ["conversationId", "noteId"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+        {
+            "name": "vr_export_audio",
+            "title": "Export Full-Reply Audio from Local Cache",
+            "description": "Stitch locally cached chunks into a single MP3/WAV (or ZIP fallback) without re-paying API costs.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "title": {"type": "string"},
+                    "messageIndex": {"type": "integer"},
+                    "alreadyClean": {"type": "boolean"},
+                    "confirmation": {"type": "string"},
+                    "synthesizeMissing": {"type": "boolean"},
+                    "allowPartial": {"type": "boolean"},
+                    "exportDir": {"type": "string"},
+                },
+                "required": ["text"],
+            },
+            "_meta": {"ui": {"visibility": ["app"]}},
+        },
+    ]

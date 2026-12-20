@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2=".32" y2="1">
+      <stop stop-color="#737986"/>
+      <stop offset=".45" stop-color="#414859"/>
+      <stop offset="1" stop-color="#363A46"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2=".38" y2="1">
+      <stop stop-color="#2B3141"/>
+      <stop offset=".55" stop-color="#1C2130"/>
+      <stop offset="1" stop-color="#121520"/>
+    </linearGradient>
+    <linearGradient id="sun" x1=".2" y1="0" x2=".58" y2="1">
+      <stop stop-color="#FFDF9E"/>
+      <stop offset=".58" stop-color="#F5B85E"/>
+      <stop offset="1" stop-color="#DF843F"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".58" y1="0" x2=".35" y2="1">
+      <stop stop-color="#FFFDF5"/>
+      <stop offset="1" stop-color="#EDE2CE"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".25" y1=".95" x2=".82" y2=".32">
+      <stop stop-color="#CE8F4C"/>
+      <stop offset="1" stop-color="#F2D39D"/>
+    </linearGradient>
+  </defs>
+  <rect x="51" y="51" width="410" height="410" rx="105" fill="url(#edge)"/>
+  <rect x="55" y="55" width="402" height="402" rx="101" fill="url(#slate)"/>
+  <path fill="url(#sun)" d="M153 222A102 102 0 0 1 350 184Q289 203 246 270Q206 233 153 222Z"/>
+  <path fill="url(#paper)" d="M112 244Q197 253 256 326Q304 227 400 200V265Q323 283 256 396Q197 349 112 344Z"/>
+  <path fill="url(#leaf)" d="M400 294V344Q339 348 277 388Q336 308 400 294Z"/>
+</svg>

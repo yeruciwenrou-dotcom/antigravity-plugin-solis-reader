@@ -1,0 +1,26 @@
+{
+  "solis-reader-hooks": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 -X utf8 -B scripts/run_python.py hooks/track_session.py",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -X utf8 -B scripts/run_python.py hooks/track_session.py",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 -X utf8 -B scripts/run_python.py hooks/stop_hook.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
