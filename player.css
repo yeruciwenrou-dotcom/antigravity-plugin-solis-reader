@@ -1,0 +1,16 @@
+* {box-sizing:border-box}
+body {margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 5%,#27344b,transparent 65%),#0d131e;color:#f6f1e7;font:16px/1.5 system-ui,sans-serif}
+main {width:min(1080px,92vw);margin:24px auto}
+.voice main {max-width:640px}
+header,footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px}
+a {color:#efd7a6;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a88e5e}
+a:hover,a:focus-visible {color:#fff}
+header a:first-child {display:inline-flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font-size:1.2rem;font-weight:600}
+section {margin:22px 0;padding:clamp(16px,3vw,34px);background:#131c2bde;border:1px solid #465167;border-radius:22px;box-shadow:0 18px 72px #0003}
+p {color:#d2c3aa;margin:0}
+h1 {font-size:clamp(24px,4vw,38px);letter-spacing:-.02em;line-height:1.2;margin:6px 0 22px}
+video,audio {display:block;width:100%}
+video {border-radius:8px;aspect-ratio:16/9;max-height:68svh;background:black}
+.voice section {padding-block:clamp(28px,8vw,60px)}
+.voice h1 {font-size:clamp(36px,6vw,55px);font-weight:500;margin:10px 0 36px}
+@media(max-width:540px){header a:first-child{font-size:1rem}body{font-size:14px}.demo section{padding:16px 0 0;overflow:hidden}.demo section p,.demo h1{margin-inline:16px}.demo video{border-radius:0}}
