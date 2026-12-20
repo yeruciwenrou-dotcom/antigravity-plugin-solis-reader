@@ -21,14 +21,16 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
   location.replace('zh.html' + location.search + location.hash);
 }
 </script>
-<link rel="stylesheet" href="home.css?v=2">
-<script defer src="home.js?v=2"></script>
+<link rel="preload" as="image" href="10-Rain.en.jpg" fetchpriority="high">
+<link rel="stylesheet" href="home.css?v=3">
+<script defer src="home.js?v=3"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
     <a class="brand" href="#home"><img src="logo.png" width="46" height="46" alt="">Solis Reader</a>
     <nav aria-label="Main menu">
+      <a href="#scenes">Scenes</a>
       <a href="#voices">Voices</a>
       <a href="#reader">How it works</a>
       <a href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/GUIDE.md">Guide</a>
@@ -49,7 +51,6 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
             <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg>
             <span class="play">Voice sample</span><span class="pause">Pause sample</span><span class="duration" aria-hidden="true">0:06</span>
           </a>
-          <a class="movie" href="demo-en.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg>Demo<span class="duration">1:00</span></a>
         </div>
         <div class="platforms">
           <span>macOS <i></i> Windows <i></i> Linux</span>
@@ -59,10 +60,34 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
           </span>
         </div>
       </div>
+      <div class="film" id="demo">
+        <div class="screen">
+          <video id="demo-video" poster="10-Rain.en.jpg" src="SolisReader-Web.en.mp4" controls playsinline preload="none" aria-label="English demo">
+            <track kind="captions" label="English" srclang="en" src="SolisReader.en.vtt">
+          </video>
+          <button type="button" hidden class="start-film" aria-label="Play the one-minute demo" aria-controls="demo-video">
+            <span><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg></span>
+          </button>
+        </div>
+        <div class="film-caption">
+          <span class="film-title">Product demo <span>1:00</span></span>
+          <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/FILMS.md#english">Transcript &amp; credits<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="demo-zh.html">中文演示</a>
+        </div>
+        <p class="film-error" hidden role="status"><a href="demo-en.html">Open the standalone player ↗</a></p>
+      </div>
+    </section>
+    <section id="scenes" class="landscape wrap" aria-labelledby="scene-title">
+      <div class="scene-copy">
+        <div class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="m17 2 .9 3.1L21 6l-3.1.9L17 10l-.9-3.1L13 6l3.1-.9Z"/></svg>After Nightfall</div>
+        <h2 id="scene-title">Scenes and sounds</h2>
+        <p>Mix rain with a little piano as you work. The sound softens as Solis reads. On a break, open one of the illustrated stories.</p>
+        <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/GUIDE.md#scenic">Mix sounds and set a timer<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
       <div class="gallery" role="group" aria-label="After Nightfall · Illustrations and soundscapes">
         <div aria-live="polite">
         <figure class="scene">
-          <div class="art"><img src="seven-thousand-years.jpg" fetchpriority="high" alt="Bailong and Gemina look out across a bridge beneath the Milky Way."></div>
+          <div class="art"><img src="seven-thousand-years.jpg" loading="lazy" alt="Bailong and Gemina look out across a bridge beneath the Milky Way."></div>
           <figcaption>
             <button type="button" class="scene-play" hidden data-play="Play · Coastal piano" data-pause="Pause · Coastal piano" aria-label="Play · Coastal piano"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-1 1.1-1.6 2-1.1l12 7.3a1.3 1.3 0 0 1 0 2.2L8 20.4c-.9.5-2-.1-2-1.1Z" stroke="none" fill="currentColor"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4v16H6zM14 4h4v16h-4z" stroke="none" fill="currentColor"/></svg></button>
             <span class="track"><b>7,000 Years</b><small><span class="scene-type">Soundscape · </span>Coastal piano</small></span>
@@ -195,18 +220,5 @@ if (!new URLSearchParams(location.search).has('lang') && /^zh/i.test(navigator.l
     </div>
   </div>
 </footer>
-<dialog aria-label="Solis Reader demo in English">
-  <div class="dialog-head">
-    <strong>Solis Reader demo</strong>
-    <button type="button" aria-label="Close demo"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-  </div>
-  <video src="SolisReader-Web.en.mp4" controls playsinline preload="none" aria-label="English demo">
-    <track kind="captions" label="English" srclang="en" src="SolisReader.en.vtt">
-  </video>
-  <div class="dialog-links">
-    <a class="external" href="https://github.com/yeruciwenrou-dotcom/antigravity-plugin-solis-reader/blob/main/docs/FILMS.md#english">Transcript and credits<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <a href="demo-zh.html">中文演示</a>
-  </div>
-</dialog>
 </body>
 </html>

@@ -23,7 +23,7 @@ button { font: inherit; padding: 0; background: transparent; border: 0; cursor: 
 .icon { width: 1.2em; height: 1.2em; flex-shrink: 0 }
 .out { width: .92em; height: .92em }
 .external, .language, .brand, .eyebrow, .links, .actions, .actions a,
-.switcher, .platforms, .dialog-links, #copy { display: inline-flex; align-items: center }
+.switcher, .platforms, #copy { display: inline-flex; align-items: center }
 .external, .language, #copy { gap: .38em }
 .wrap { width: min(89%, 1260px); margin: auto }
 .skip { position: absolute; top: -12em; left: 1em; padding: 1em; z-index: 3; background: var(--ink) }
@@ -33,22 +33,22 @@ button { font: inherit; padding: 0; background: transparent; border: 0; cursor: 
               radial-gradient(ellipse 50% 45% at 0 115%, #382632, transparent),
               #0d1121;
 }
-header.wrap, nav, .foot-row, .dialog-head, .story-heading {
+header.wrap, nav, .foot-row, .story-heading {
   display: flex; align-items: center; justify-content: space-between;
 }
 header.wrap { min-height: 90px; border-bottom: 1px solid var(--hair) }
 .brand { font-weight: 700; letter-spacing: -.045em; font-size: 23px; gap: 8px; white-space: nowrap }
 .brand img { margin-left: -5px }
 nav { gap: clamp(20px, 2.8vw, 46px); font-size: 14px; font-weight: 500; color: #ece8ef }
-nav a, .links a, .movie, .preview { padding-block: 10px }
+nav a, .links a, .preview { padding-block: 10px }
 .language { position: relative; gap: 8px; padding-left: clamp(18px, 2vw, 32px) }
 .language:before { content: ""; height: 18px; border-left: 1px solid #ffffff45; position: absolute; left: 0 }
-.hero {
+.hero, .landscape {
   display: grid;
   grid-template-columns: 37fr 59fr;
   align-items: center;
   gap: 4%;
-  padding-block: clamp(48px, 5vw, 78px) clamp(60px, 6vw, 100px);
+  padding-block: clamp(42px, 4.4vw, 68px) clamp(48px, 5vw, 78px);
 }
 .eyebrow { color: var(--amber); font-weight: 550; font-size: 13px; gap: 11px; letter-spacing: .08em }
 :lang(en) .eyebrow { text-transform: uppercase; font-size: 12px; letter-spacing: .13em }
@@ -61,9 +61,9 @@ h1 em { color: var(--amber); font-style: italic; white-space: nowrap }
 .intro p { max-width: 23em; color: #d0d0db; font-size: clamp(17px, 1.32vw, 19px); line-height: 1.67; text-wrap: pretty }
 :lang(zh-CN) .intro p { max-width: 21em; line-height: 1.85 }
 .intro { container-type: inline-size; min-width: 0 }
-.actions { margin-top: 30px; gap: 8px clamp(14px, 1.5vw, 25px); flex-wrap: wrap; font-size: 15px; font-weight: 600 }
+.actions { margin-top: 30px; gap: 8px clamp(21px, 2.2vw, 32px); flex-wrap: wrap; font-size: 15px; font-weight: 600 }
 .actions a { gap: 7px; white-space: nowrap }
-.actions .preview, .actions .movie { min-height: 44px }
+.actions .preview { min-height: 44px }
 .primary { background: var(--amber); color: #231824; padding: 0 18px; min-height: 52px; border-radius: 9px }
 .primary .icon { width: 19px; height: 19px; stroke-width: 2 }
 .preview .icon, .preview.playing { color: var(--amber) }
@@ -74,6 +74,46 @@ h1 em { color: var(--amber); font-style: italic; white-space: nowrap }
 .platforms a { gap: 5px; text-decoration: underline; text-decoration-color: #ffffff48 }
 .platforms i { width: 3px; height: 3px; background-color: #77798a; border-radius: 50% }
 
+.film { min-width: 0; container-type: inline-size }
+.screen {
+  position: relative; aspect-ratio: 16/9; border-radius: clamp(12px, 2.4cqw, 18px);
+  background: #101428; box-shadow: 0 18px 52px #05061442, 0 0 0 1px #ffffff29;
+}
+.screen video { display: block; width: 100%; height: 100%; background: #090e1c; border-radius: inherit }
+.screen video:fullscreen { border-radius: 0 }
+.start-film {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  width: 100%; height: 100%; border-radius: inherit; background: #080e2112;
+}
+.start-film span {
+  display: grid; place-items: center; width: clamp(48px, 10.5cqw, 80px); aspect-ratio: 1;
+  background: #101428ee; border: 1px solid #ffffffcf; color: var(--amber); border-radius: 50%;
+  box-shadow: 0 4px 24px #04061752, 0 0 0 5px #ffffff38;
+}
+.start-film .icon { width: 46%; height: auto; margin-left: 5% }
+.start-film:focus-visible span { background: var(--amber); color: var(--ink) }
+.film-caption {
+  display: flex; align-items: center; gap: 2px clamp(16px, 3.4cqw, 28px); flex-wrap: wrap;
+  padding-top: 9px; font-size: 13px; color: #c3c4d5;
+}
+.film-title { color: var(--light); margin-right: auto; font-size: 15px; font-weight: 600 }
+.film-title span { color: var(--amber); font-size: 13px; font-variant-numeric: tabular-nums; margin-left: 5px; font-weight: 450 }
+.film-caption a { display: inline-flex; align-items: center; min-height: 42px }
+.film-error { color: var(--amber); font-size: 14px; text-decoration: underline }
+@container (max-width: 460px) {
+  .film-caption { font-size: 12px; padding-top: 5px; column-gap: 12px }
+  .film-title { font-size: 14px }
+}
+@container (max-width: 355px) {
+  .film-caption a:last-child { display: none }
+}
+
+.landscape { grid-template-columns: 59fr 37fr; border-top: 1px solid var(--hair) }
+.landscape .gallery { grid-area: 1 / 1 }
+.scene-copy { max-width: 26em; justify-self: center }
+.scene-copy h2 { margin: 16px 0 18px }
+.scene-copy p { color: #d0d0db; font-size: clamp(16px, 1.28vw, 18px); line-height: 1.75; max-width: 22em; text-wrap: pretty }
+.scene-copy a { margin-top: 15px; font-size: 14px; color: var(--amber); min-height: 44px }
 .gallery {
   position: relative; min-width: 0; border-radius: 20px; background: #101428;
   box-shadow: 0 24px 70px #04051466, 0 0 0 1px #ffffff1f;
@@ -84,7 +124,7 @@ figcaption { display: flex; align-items: center; gap: 14px; padding: 17px 23px; 
 .switcher { position: absolute; bottom: 17px; right: 20px; gap: 6px }
 .switcher span { padding-right: 14px; font-size: 13px; color: #adb0ca; font-variant-numeric: tabular-nums; word-spacing: .18em }
 .switcher b { font-weight: 500; color: var(--light) }
-.switcher button, .scene-play, .circle, .dialog-head button {
+.switcher button, .scene-play, .circle {
   display: grid; place-items: center; border-radius: 50%; height: 46px; width: 46px; flex-shrink: 0;
 }
 .switcher button { border: 1px solid var(--hair) }
@@ -147,15 +187,11 @@ footer { background: #0b0e1b; color: #d9d9e3 }
 .foot-row .brand { font-size: 20px }
 .credits { border-top: 1px solid var(--hair); padding: 22px 0 36px; display: flex; flex-wrap: wrap; font-size: 13px; gap: 10px 24px; color: #b4b6c8 }
 .credits a { text-decoration: underline; text-decoration-color: #676979 }
-body:has(dialog[open]) { overflow: hidden }
-dialog { width: min(94vw, 1100px, calc((100dvh - 136px) * 16 / 9)); border: 1px solid var(--hair); border-radius: 14px; padding: 0; color: var(--light); background: #101428 }
-dialog::backdrop { background: #040511dc }
-video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
-.dialog-head, .dialog-links { padding: 5px 18px; gap: 12px; flex-wrap: wrap }
-.dialog-links { font-size: 14px; color: var(--amber); padding-block: 14px; justify-content: space-between; width: 100% }
-.dialog-head button { margin-right: -10px }
 @media (hover: hover) {
-  nav a:hover, .links a:hover, .movie:hover, .preview:hover, .platforms a:hover, .credits a:hover, .dialog-head button:hover { color: var(--amber) }
+  nav a:hover, .links a:hover, .preview:hover, .platforms a:hover, .credits a:hover, .film-caption a:hover, .scene-copy a:hover { color: var(--amber) }
+  .start-film:hover { background: transparent }
+  .start-film:hover span { background: var(--amber); border-color: var(--amber); color: var(--ink) }
+  .scene-copy a:hover { text-decoration: underline }
   .primary:hover { background: #ffe5bc }
   .external:hover, .tip a:hover, #copy:hover { text-decoration: underline }
   .switcher button:hover, .scene-play:hover { background: var(--light); color: var(--ink) }
@@ -163,13 +199,15 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   .step:hover b { color: var(--copper) }
 }
 @media (prefers-reduced-motion: no-preference) {
-  a, button { transition: color .18s, background-color .18s, box-shadow .18s, transform .18s }
+  .start-film:hover span { transform: scale(1.055) }
+  a, button, .start-film span { transition: color .18s, background-color .18s, box-shadow .18s, transform .18s }
   .still:not([hidden]), .scene:not([hidden]) .art { animation: reveal .28s ease-out }
   @keyframes reveal { from { opacity: .42 } to { opacity: 1 } }
 }
 @media (max-width: 1080px) {
   .wrap { width: 91% }
   .hero { grid-template-columns: 40fr 56fr }
+  .landscape { grid-template-columns: 56fr 40fr }
   .actions { gap: 6px 16px; font-size: 14px }
   .primary { padding-inline: 18px }
   .voice-set { grid-template-columns: 1fr 1fr; gap: 22px }
@@ -182,6 +220,7 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
 @media (max-width: 890px) {
   nav { gap: 18px }
   .hero { grid-template-columns: 41fr 55fr }
+  .landscape { grid-template-columns: 55fr 41fr }
   .primary { padding-inline: 14px; min-height: 48px }
   .actions { column-gap: 14px }
   .actions a { gap: 6px }
@@ -205,7 +244,13 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   nav > a:not(.language):not(.external) { display: none }
   nav { font-size: 13px; gap: 14px }
   .language { padding-left: 14px; gap: 6px }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 38px 44px }
+  .hero, .landscape { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px 36px }
+  .landscape .gallery { grid-area: auto }
+  .scene-copy { justify-self: start; max-width: none }
+  .scene-copy h2 { margin-block: 9px 12px }
+  .scene-copy p { max-width: 32em; font-size: 16px }
+  .scene-copy a { margin-top: 4px }
+  .landscape { gap: 14px }
   h1 { margin-block: 16px; font-size: clamp(52px, 12vw, 70px) }
   :lang(zh-CN) h1 { font-size: clamp(41px, 10.8vw, 63px); line-height: 1.22; letter-spacing: 0 }
   :lang(zh-CN) h1 br { display: none }
@@ -268,17 +313,17 @@ video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
   .platforms span + span { gap: 12px }
 }
 @container (max-width: 390px) {
-  .duration { display: none }
+  .duration { font-size: 11px }
   .actions { column-gap: 14px }
   .primary { padding-inline: 13px }
   .platforms { margin-top: 11px }
   .platforms span:first-child { min-height: 24px }
 }
 @container (max-width: 345px) {
-  .actions { column-gap: 12px; font-size: 13px }
+  .actions { column-gap: 17px; font-size: 14px }
   .actions a { gap: 5px }
-  .primary { padding-inline: 11px }
-  .primary .icon { display: none }
+  .primary { padding-inline: 13px }
+  .duration { display: none }
 }
 @media (min-width: 761px) and (max-width: 1020px), (max-width: 480px) {
   .scene-type { display: none }

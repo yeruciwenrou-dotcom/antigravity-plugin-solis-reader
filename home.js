@@ -80,25 +80,43 @@ all('audio').forEach(audio => {
   controls.forEach(button => button.addEventListener('click', togglePlayback));
 });
 
-const film = find('dialog');
-const video = find('video', film);
-if (typeof film.showModal === 'function') {
-  find('.movie').addEventListener('click', e => {
-    if (!ordinaryClick(e)) return;
-    e.preventDefault();
-    pauseOthers(video);
-    film.showModal();
-    video.play().catch(() => {
-      // Leave the native player available if the browser requires a separate gesture.
-      if (film.open) video.focus();
-    });
-  });
-  find('button', film).addEventListener('click', () => film.close());
-  film.addEventListener('click', e => {
-    if (e.target === film) film.close();
-  });
-  film.addEventListener('close', () => video.pause());
+const video = find('#demo-video');
+const startFilm = find('.start-film');
+const filmError = find('.film-error');
+
+// Without JavaScript the video uses the browser's controls from the start.
+function showPoster() {
+  video.controls = false;
+  startFilm.hidden = false;
 }
+function showPlayer() {
+  startFilm.hidden = true;
+  video.controls = true;
+}
+showPoster();
+startFilm.addEventListener('click', () => {
+  pauseOthers(video);
+  showPlayer();
+  video.focus({preventScroll: true});
+  video.play().catch(error => {
+    // Keep native controls for browsers requiring another user gesture.
+    if (error.name !== 'AbortError') filmError.hidden = false;
+  });
+});
+video.addEventListener('play', () => {
+  if (video.paused) return;
+  showPlayer();
+  pauseOthers(video);
+});
+video.addEventListener('playing', () => { filmError.hidden = true; });
+video.addEventListener('error', () => { filmError.hidden = false; });
+video.addEventListener('ended', () => {
+  if (!video.ended || document.fullscreenElement || document.pictureInPictureElement === video) return;
+  const focused = document.activeElement === video;
+  showPoster();
+  video.load();
+  if (focused) startFilm.focus({preventScroll: true});
+});
 window.addEventListener('pagehide', () => pauseOthers(null));
 
 const steps = all('.step');
